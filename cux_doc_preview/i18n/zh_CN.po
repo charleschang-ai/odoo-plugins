@@ -211,7 +211,7 @@ msgstr "文件太大，无法预览（超过 %(size)s MB），请下载后打开
 #. odoo-javascript
 #: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
 #: model:ir.module.module,shortdesc:base.module_cux_doc_preview
-msgid "Word Preview"
+msgid "Word Preview | Preview DOC/DOCX Attachments in Chatter"
 msgstr "Word 预览"
 
 #. module: cux_doc_preview

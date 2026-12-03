@@ -1,4 +1,5 @@
 import { Component, proxy, t, useProps, xml } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { ResizablePanel } from "@web/core/resizable_panel/resizable_panel";
 
@@ -56,8 +57,8 @@ export class SiaraChatterAside extends Component {
                  t-att-class="{ 'd-none': this.state.collapsed }">
                 <button type="button"
                         class="btn btn-link asta_chatter_toggle"
-                        t-att-title="this.state.collapsed ? '展开讨论区' : '收起讨论区'"
-                        t-att-aria-label="this.state.collapsed ? '展开讨论区' : '收起讨论区'"
+                        t-att-title="this.toggleLabel"
+                        t-att-aria-label="this.toggleLabel"
                         t-on-click="this.toggle">
                     <i class="oi" role="img" t-att-data-icon="this.state.collapsed ? 'chevron_backward' : 'chevron_forward'"/>
                 </button>
@@ -68,8 +69,8 @@ export class SiaraChatterAside extends Component {
             <button type="button"
                     class="asta_chatter_expand_btn d-print-none"
                     t-if="this.state.collapsed"
-                    title="展开讨论区"
-                    aria-label="展开讨论区"
+                    t-att-title="this.expandLabel"
+                    t-att-aria-label="this.expandLabel"
                     t-on-click="this.toggle">
                 <i class="oi" data-icon="chevron_backward" role="img"/>
             </button>
@@ -93,6 +94,14 @@ export class SiaraChatterAside extends Component {
             "o-mail-ChatterContainer o-mail-Form-chatter o-aside asta_chatter_aside w-print-100" +
             (this.state.collapsed ? " asta_collapsed" : "")
         );
+    }
+
+    get expandLabel() {
+        return _t("Show the discussion");
+    }
+
+    get toggleLabel() {
+        return this.state.collapsed ? this.expandLabel : _t("Hide the discussion");
     }
 
     onResize(width) {

@@ -1,5 +1,5 @@
 {
-    "name": "List UX: Sticky Line Headers and Persistent Column Widths",
+    "name": "Sticky List Header | Freeze Header & Remember Column Widths",
     "version": "20.0.1.0.0",
     "category": "Web",
     "summary": "Freeze the header of embedded line lists and keep manually "
@@ -24,7 +24,10 @@ Persistent column widths
 * Widths are stored per list view (and per embedded list field) in the
   browser, the same way Odoo remembers the optional columns of a list.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["web"],
     "assets": {
@@ -36,4 +39,7 @@ Persistent column widths
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 9,
+    "currency": "USD",
 }

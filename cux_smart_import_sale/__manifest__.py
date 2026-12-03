@@ -1,5 +1,5 @@
 {
-    "name": "Smart Import: Sales Orders",
+    "name": "Smart Import: Sales Orders | Customer PO (Excel/PDF/Word) to Quotation",
     "version": "20.0.1.0.0",
     "category": "Sales/Sales",
     "summary": "Turn a customer's purchase order (Excel, Word or PDF) into a draft sales order.",
@@ -22,10 +22,16 @@ PDF printed from a program).
 * The file and its notes are kept in the chatter of the order. The order is a
   draft quotation: nothing is confirmed.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["cux_smart_import", "sale"],
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

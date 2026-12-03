@@ -1,5 +1,5 @@
 {
-    "name": "Paste from Excel",
+    "name": "Paste from Excel | Copy & Paste Excel Rows into Order Lines and Lists",
     "version": "20.0.1.2.0",
     "category": "Productivity",
     "summary": "Copy cells in Excel and paste them into the lines of any document, "
@@ -109,7 +109,10 @@ Memory
   the learned column titles and the learned names, which can be corrected or
   deleted.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["base_setup", "web"],
     "data": [
@@ -137,4 +140,7 @@ Memory
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

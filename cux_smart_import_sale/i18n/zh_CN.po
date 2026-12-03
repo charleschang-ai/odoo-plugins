@@ -54,7 +54,7 @@ msgstr "智能导入引擎"
 
 #. module: cux_smart_import_sale
 #: model:ir.module.module,shortdesc:base.module_cux_smart_import_sale
-msgid "Smart Import: Sales Orders"
+msgid "Smart Import: Sales Orders | Customer PO (Excel/PDF/Word) to Quotation"
 msgstr "智能导入：销售订单"
 
 #. module: cux_smart_import_sale

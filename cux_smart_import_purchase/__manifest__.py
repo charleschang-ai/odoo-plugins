@@ -1,5 +1,5 @@
 {
-    "name": "Smart Import: Purchase Orders",
+    "name": "Smart Import: Purchase Orders | Vendor Quotation (Excel/PDF/Word) to RFQ",
     "version": "20.0.1.0.0",
     "category": "Supply Chain/Purchase",
     "summary": "Turn a vendor's quotation (Excel, Word or PDF) into a draft request for quotation.",
@@ -21,10 +21,16 @@ Word or a PDF printed from a program).
 * The file and its notes are kept in the chatter of the order. The order is a
   draft: nothing is confirmed or sent.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["cux_smart_import", "purchase"],
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

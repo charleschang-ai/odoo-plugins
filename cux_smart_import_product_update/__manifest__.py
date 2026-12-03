@@ -1,5 +1,5 @@
 {
-    "name": "Smart Import: Product Updates",
+    "name": "Smart Import: Product Updates | Bulk Update Products from Excel",
     "version": "20.0.1.0.0",
     "category": "Sales/Sales",
     "summary": "Update products from any Excel file, finding them by their internal reference "
@@ -25,7 +25,10 @@ Update the products from a customer's or a vendor's file with "Smart Import"
 * "Smart Import" can't be applied while the columns of the key are not
   chosen.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["cux_smart_import_product"],
     "data": [
@@ -39,4 +42,7 @@ Update the products from a customer's or a vendor's file with "Smart Import"
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

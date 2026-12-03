@@ -11,7 +11,12 @@ the data of usual files, so the parts are corrected before they reach it:
 * inline strings (``<is><t>``) are not read: the text of the cell is lost;
 * text that looks like a number, a boolean or a formula ("001", "5%", "TRUE",
   "=A1") is re-parsed like typed input: "0012" becomes 12, an 18-digit ID loses
-  its last digits. A leading apostrophe keeps it as text in o-spreadsheet;
+  its last digits. A leading apostrophe keeps it as text in o-spreadsheet,
+  except in the cells with the text format ("@"): o-spreadsheet keeps their
+  content as it is (and would show the apostrophe), they get the text itself;
+* the alpha byte of ARGB colors, which Excel ignores, is applied: the colors
+  openpyxl writes ("001F4E79" for ``Font(color="1F4E79")``) are transparent, a
+  header in white on a colored fill disappears. Colors are made opaque;
 * shared formulas (what a fill-down saves) are expanded with a regex that also
   shifts references found inside string literals: ``IF(A2="A01", ...)`` filled
   down becomes ``IF(A3="A2", ...)``. They are expanded here with openpyxl's
@@ -174,20 +179,71 @@ def protect_text(xml_text):
 _INLINE_RE = re.compile(r'<c\b([^>]*?)\st="inlineStr"([^>]*?)(?<!/)>\s*<is>(.*?)</is>', re.DOTALL)
 _T_RE = re.compile(r"<t\b[^>]*>(.*?)</t>", re.DOTALL)
 _PHONETIC_RE = re.compile(r"<rPh\b.*?</rPh>", re.DOTALL)
+_STYLE_RE = re.compile(r'\ss="(\d+)"')
 
 
-def fix_inline_strings(text):
+def _cell_style(attrs):
+    style = _STYLE_RE.search(attrs)
+    return style.group(1) if style else "0"
+
+
+def fix_inline_strings(text, text_styles=frozenset()):
     """Turn inline-string cells into plain string cells read from ``<v>``
-    (the rich runs of an inline string are flattened). Return ``(text, count)``."""
+    (the rich runs of an inline string are flattened). The text is protected
+    (:func:`protect_text`) unless the style of the cell, an index of
+    ``text_styles``, has the text format. Return ``(text, count)``."""
     def plain(match):
-        body = _PHONETIC_RE.sub("", match.group(3))
-        value, _protected = protect_text("".join(_T_RE.findall(body)))
-        return f'<c{match.group(1)} t="str"{match.group(2)}><v>{value}</v>'
+        body = "".join(_T_RE.findall(_PHONETIC_RE.sub("", match.group(3))))
+        if _cell_style(match.group(1) + match.group(2)) not in text_styles:
+            body, _protected = protect_text(body)
+        return f'<c{match.group(1)} t="str"{match.group(2)}><v>{body}</v>'
 
     return _INLINE_RE.subn(plain, text)
 
 
 _SST_ITEM_RE = re.compile(r"(<si>\s*<t\b[^>]*>)(.*?)(</t>\s*</si>)", re.DOTALL)
+_SI_RE = re.compile(r"<si\b[^>]*?(?:/>|>.*?</si>)", re.DOTALL)
+
+
+def protected_shared_strings(text):
+    """``{index: xml text}`` of the shared strings that
+    :func:`protect_shared_strings` prefixes with an apostrophe, as they are
+    before the prefix."""
+    found = {}
+    for index, item in enumerate(_SI_RE.findall(text)):
+        simple = _SST_ITEM_RE.fullmatch(item)
+        if simple and protect_text(simple.group(2))[1]:
+            found[index] = simple.group(2)
+    return found
+
+
+_V_INDEX_RE = re.compile(r"<v>\s*(\d+)\s*</v>")
+_SHARED_TYPE_RE = re.compile(r'\st="s"')
+
+
+def unprotect_text_cells(sheet_text, text_styles, protected):
+    """o-spreadsheet keeps the content of a cell with the text format as it is,
+    an apostrophe added by :func:`protect_text` included: a shared-string cell
+    of one of ``text_styles`` whose string is ``protected`` (see
+    :func:`protected_shared_strings`) gets that string itself, as a string
+    cell. Return ``(text, count)``."""
+    if not text_styles or not protected:
+        return sheet_text, 0
+    count = 0
+
+    def plain(match):
+        nonlocal count
+        attrs = match.group(1)
+        if not _SHARED_TYPE_RE.search(attrs) or _cell_style(attrs) not in text_styles:
+            return match.group(0)
+        index = _V_INDEX_RE.search(match.group(2))
+        if not index or int(index.group(1)) not in protected:
+            return match.group(0)
+        count += 1
+        attrs = _SHARED_TYPE_RE.sub(' t="str"', attrs)
+        return f"<c{attrs}><v>{protected[int(index.group(1))]}</v></c>"
+
+    return _CELL_RE.sub(plain, sheet_text), count
 
 
 def protect_shared_strings(text):
@@ -285,6 +341,46 @@ def default_style_copy(styles_text):
     opening = re.sub(r'\bcount="\d+"', f'count="{new_index + 1}"', block.group(1))
     new_block = opening + block.group(2) + first + block.group(3)
     return styles_text[:block.start()] + new_block + styles_text[block.end():], new_index
+
+
+_NUMFMT_TAG_RE = re.compile(r"<numFmt\b[^>]*>")
+TEXT_NUMFMT_ID = "49"  # built-in "@"
+
+
+def text_styles(styles_text):
+    """Indexes (as strings) of the cell styles (``cellXfs``) whose number
+    format is the text format "@"."""
+    text_ids = {TEXT_NUMFMT_ID}
+    for tag in _NUMFMT_TAG_RE.findall(styles_text):
+        attrs = _attrs(tag)
+        if html.unescape(attrs.get("formatCode", "")).strip() == "@":
+            text_ids.add(attrs.get("numFmtId"))
+    block = _CELL_XFS_RE.search(styles_text)
+    if not block:
+        return set()
+    return {
+        str(index) for index, xf in enumerate(_XF_RE.findall(block.group(2)))
+        if _attrs(xf.split(">", 1)[0]).get("numFmtId", "0") in text_ids
+    }
+
+
+_ARGB_RE = re.compile(r'(\brgb=")([0-9A-Fa-f]{2})([0-9A-Fa-f]{6}")')
+
+
+def opaque_colors(text):
+    """Make the ARGB colors (``rgb="AARRGGBB"``) of styles and worksheets
+    opaque: Excel ignores their alpha byte, o-spreadsheet applies it.
+    Return ``(text, count)``."""
+    count = 0
+
+    def opaque(match):
+        nonlocal count
+        if match.group(2).upper() == "FF":
+            return match.group(0)
+        count += 1
+        return match.group(1) + "FF" + match.group(3)
+
+    return _ARGB_RE.sub(opaque, text), count
 
 
 def apply_default_style(sheet_text, style_index):
@@ -788,17 +884,27 @@ def normalize_parts(parts, images=None):
         elif re.match(r"xl/(drawings|charts)/[^/]+\.xml$", path):
             parts[path], changed = fix_drawing_prefixes(parts[path])
             stats["drawing_prefixes"] += changed
+    protected = {}
     if "xl/sharedStrings.xml" in parts:
+        protected = protected_shared_strings(parts["xl/sharedStrings.xml"])
         parts["xl/sharedStrings.xml"], n = protect_shared_strings(parts["xl/sharedStrings.xml"])
         stats["protected_texts"] += n
     style_index = None
+    text_style_ids = set()
     if "xl/styles.xml" in parts:
         parts["xl/styles.xml"], stats["quoted_number_formats"] = quote_numfmts(parts["xl/styles.xml"])
         parts["xl/styles.xml"], style_index = default_style_copy(parts["xl/styles.xml"])
+        parts["xl/styles.xml"], n = opaque_colors(parts["xl/styles.xml"])
+        stats["opaque_colors"] += n
+        text_style_ids = text_styles(parts["xl/styles.xml"])
     for path in [p for p in parts if is_worksheet(p)]:
         text = parts[path]
-        text, n = fix_inline_strings(text)
+        text, n = opaque_colors(text)
+        stats["opaque_colors"] += n
+        text, n = fix_inline_strings(text, text_style_ids)
         stats["inline_strings"] += n
+        text, n = unprotect_text_cells(text, text_style_ids, protected)
+        stats["text_format_cells"] += n
         text, n = expand_shared_formulas(text)
         stats["shared_formulas"] += n
         text, n = fix_formula_strings(text)

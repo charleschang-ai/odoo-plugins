@@ -874,7 +874,6 @@ msgstr "其他字段"
 #: code:addons/cux_excel_paste/static/src/js/list_renderer_patch.js:0
 #: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
 #: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
-#: model:ir.module.module,shortdesc:base.module_cux_excel_paste
 #: model:ir.ui.menu,name:cux_excel_paste.cux_paste_menu
 #: model_terms:ir.ui.view,arch_db:cux_excel_paste.res_config_settings_view_form
 msgid "Paste from Excel"
@@ -1380,3 +1379,8 @@ msgstr "“%(text)s”不是有效选项：%(choices)s。"
 #: code:addons/cux_excel_paste/models/paste_engine.py:0
 msgid "“%s” is not a whole number."
 msgstr "“%s”不是整数。"
+
+#. module: cux_excel_paste
+#: model:ir.module.module,shortdesc:base.module_cux_excel_paste
+msgid "Paste from Excel | Copy & Paste Excel Rows into Order Lines and Lists"
+msgstr "从 Excel 粘贴"

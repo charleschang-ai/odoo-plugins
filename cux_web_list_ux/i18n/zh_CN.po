@@ -65,5 +65,5 @@ msgstr "冻结明细列表的表头，并在刷新页面后保持手动调整的
 
 #. module: cux_web_list_ux
 #: model:ir.module.module,shortdesc:base.module_cux_web_list_ux
-msgid "List UX: Sticky Line Headers and Persistent Column Widths"
+msgid "Sticky List Header | Freeze Header & Remember Column Widths"
 msgstr "列表体验：明细表头冻结与列宽记忆"

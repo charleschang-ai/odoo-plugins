@@ -1,0 +1,39 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_chatter_panel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 08:00+0000\n"
+"PO-Revision-Date: 2026-12-03 08:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web_chatter_panel
+#: model:ir.module.module,shortdesc:base.module_web_chatter_panel
+msgid "Chatter Panel | Resizable & Collapsible Side Chatter"
+msgstr "讨论区面板"
+
+#. module: web_chatter_panel
+#: model:ir.module.module,summary:base.module_web_chatter_panel
+msgid "Narrower, draggable and collapsible side chatter on form views"
+msgstr "表单右侧讨论区更窄，可拖动调整宽度，可一键收起"
+
+#. module: web_chatter_panel
+#. odoo-javascript
+#: code:addons/web_chatter_panel/static/src/form_chatter/siara_chatter_aside.js:0
+msgid "Hide the discussion"
+msgstr "收起讨论区"
+
+#. module: web_chatter_panel
+#. odoo-javascript
+#: code:addons/web_chatter_panel/static/src/form_chatter/siara_chatter_aside.js:0
+msgid "Show the discussion"
+msgstr "展开讨论区"

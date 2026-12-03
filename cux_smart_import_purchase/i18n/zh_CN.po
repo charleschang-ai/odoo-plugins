@@ -53,7 +53,7 @@ msgstr "智能导入引擎"
 
 #. module: cux_smart_import_purchase
 #: model:ir.module.module,shortdesc:base.module_cux_smart_import_purchase
-msgid "Smart Import: Purchase Orders"
+msgid "Smart Import: Purchase Orders | Vendor Quotation (Excel/PDF/Word) to RFQ"
 msgstr "智能导入：采购订单"
 
 #. module: cux_smart_import_purchase

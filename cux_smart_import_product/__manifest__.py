@@ -1,5 +1,5 @@
 {
-    "name": "Smart Import: Products",
+    "name": "Smart Import: Products | Import Products from Excel with Images",
     "version": "20.0.1.0.0",
     "category": "Sales/Sales",
     "summary": "Import products from any Excel or CSV file, with their pictures.",
@@ -20,10 +20,16 @@ product variants):
   reference, barcode or name, so a price list or a picture catalog can update
   the existing products.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["cux_smart_import", "product"],
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

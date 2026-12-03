@@ -1,0 +1,155 @@
+<section style="font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1F2937;background:#FFFFFF;">
+<div class="container" style="max-width:1140px;margin:0 auto;padding:0 16px;">
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;border-bottom:1px solid #E5E7EB;padding:14px 0;">
+        <div style="display:flex;flex-wrap:wrap;">
+            <span style="background:#017E84;color:#fff;font-size:13px;font-weight:600;padding:5px 18px;margin:3px;border-radius:50px;">Community</span>
+            <span style="background:#875A7B;color:#fff;font-size:13px;font-weight:600;padding:5px 18px;margin:3px;border-radius:50px;">Enterprise</span>
+            <span style="background:#374151;color:#fff;font-size:13px;font-weight:600;padding:5px 18px;margin:3px;border-radius:50px;">Odoo.sh / On-Premise</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;">
+            <span style="background:#1D4ED8;color:#fff;font-size:13px;font-weight:600;padding:5px 18px;margin:3px;border-radius:50px;">Odoo 20</span>
+        </div>
+    </div>
+    <div style="text-align:center;padding:56px 0 24px;">
+        <img src="icon.png" style="width:88px;height:88px;margin-bottom:18px;"/>
+        <div><span style="display:inline-block;background:#38BDF822;color:#1D4ED8;font-weight:700;font-size:13px;letter-spacing:1px;padding:6px 16px;border-radius:50px;margin-bottom:18px;">SAFE BULK UPDATES OF PRODUCTS</span></div>
+        <h1 style="font-size:44px;font-weight:800;line-height:1.2;color:#111827;margin:0 0 18px;">Smart Import: Product Updates</h1>
+        <h2 style="font-size:24px;font-weight:600;line-height:1.45;color:#374151;margin:0 auto 18px;max-width:880px;">Update your products from any Excel file, finding each one by its internal reference <u>and</u> its name &mdash; and never create a product twice.</h2>
+        <p style="font-size:17px;line-height:1.7;color:#6B7280;max-width:820px;margin:0 auto 30px;">A key of two columns is safer than one: a row updates the product that has both its internal reference and its name. Rows that conflict with another product are listed instead of being imported, and the internal reference and name of the products are kept as they are.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:12px;">
+            <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:16px 22px;margin:6px;min-width:190px;">
+                <div style="font-size:28px;font-weight:800;color:#1D4ED8;">2 columns</div>
+                <div style="font-size:14px;color:#6B7280;">as the matching key</div>
+            </div>
+            <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:16px 22px;margin:6px;min-width:190px;">
+                <div style="font-size:28px;font-weight:800;color:#1D4ED8;">0</div>
+                <div style="font-size:14px;color:#6B7280;">duplicate products</div>
+            </div>
+            <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:16px 22px;margin:6px;min-width:190px;">
+                <div style="font-size:28px;font-weight:800;color:#1D4ED8;">100%</div>
+                <div style="font-size:14px;color:#6B7280;">conflicts listed</div>
+            </div>
+        </div>
+    </div>
+    <div style="padding:36px 0;">
+        <h2 style="text-align:center;font-size:32px;font-weight:800;color:#111827;margin:0 0 10px;">One wrong match overwrites the wrong product</h2>
+        <p style="text-align:center;font-size:17px;color:#6B7280;max-width:760px;margin:0 auto 32px;">Matching on a reference alone breaks when references are reused; matching on a name alone breaks on spaces and full-width brackets.</p>
+        <div style="display:flex;flex-wrap:wrap;margin:0 -8px;">
+            <div style="flex:1 1 320px;margin:8px;background:#FEF2F2;border-radius:14px;padding:24px;">
+                <div style="font-weight:700;color:#B91C1C;font-size:15px;margin-bottom:12px;">WITHOUT this module</div>
+                <div style="font-size:15px;line-height:2;color:#374151;">
+                    &#10007; A reused internal reference updates the wrong product<br/>
+                    &#10007; &ldquo;（计价单位：台）&rdquo; does not match &ldquo;(计价单位: 台)&rdquo;<br/>
+                    &#10007; Unknown rows silently create new products
+                </div>
+            </div>
+            <div style="flex:1 1 320px;margin:8px;background:#ECFDF5;border-radius:14px;padding:24px;">
+                <div style="font-weight:700;color:#047857;font-size:15px;margin-bottom:12px;">WITH Smart Import: Product Updates</div>
+                <div style="font-size:15px;line-height:2;color:#374151;">
+                    &#10003; Reference + name must both match<br/>
+                    &#10003; Names compared without spaces, case and full-width differences<br/>
+                    &#10003; &ldquo;Update existing records only&rdquo;: unknown rows listed, nothing created
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="padding:30px 0 40px;">
+        <h2 style="text-align:center;font-size:32px;font-weight:800;color:#111827;margin:0 0 32px;">Built for safe updates</h2>
+        <div style="display:flex;flex-wrap:wrap;margin:0 -8px;">
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#128273;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Two-column key</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">&ldquo;Internal Reference + Name&rdquo;: a row updates the product that has both.</div></div>
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#128269;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Tolerant names</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">Spaces, case and full-width / half-width differences are ignored.</div></div>
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#9888;&#65039;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Conflicts listed</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">A row whose reference belongs to a product with another name (or the reverse) is listed with that product, not imported.</div></div>
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#128683;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Update only</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">With &ldquo;Update the existing records only&rdquo;, unmatched rows are listed and nothing is created.</div></div>
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#128274;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Key kept</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">The internal reference and the name of the products are not changed.</div></div>
+            <div style="flex:1 1 250px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:20px;">
+                <div style="font-size:26px;">&#8617;&#65039;</div><div style="font-weight:700;font-size:17px;margin:6px 0;color:#111827;">Undo</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;">Every import is kept as a job with Undo.</div></div>
+        </div>
+    </div>
+    <div style="text-align:center;padding:30px 0 10px;">
+        <h2 style="font-size:34px;font-weight:800;color:#111827;margin:0 0 10px;">See it in action</h2>
+        <p style="font-size:17px;color:#6B7280;max-width:780px;margin:0 auto;">Screenshots taken on Odoo 20 with its demo products.</p>
+    </div>
+    <div style="padding:36px 0;border-bottom:1px solid #F3F4F6;">
+        <div style="font-size:13px;font-weight:700;color:#1D4ED8;letter-spacing:1px;">01 &middot; PREVIEW</div>
+        <h3 style="font-size:26px;font-weight:800;color:#111827;margin:6px 0 10px;">Any price list, columns matched</h3>
+        <p style="font-size:16px;line-height:1.7;color:#4B5563;margin:0 0 18px;">Choose &ldquo;Update the existing records only&rdquo; and the key &ldquo;Internal Reference + Name&rdquo;, then the file: its columns are matched with the product fields. Names written with a space or full-width brackets still match.</p>
+        <img src="assets/screenshots/si_update_01_preview.png" style="width:100%;border-radius:10px;border:1px solid #E5E7EB;"/>
+    </div>
+    <div style="padding:36px 0;border-bottom:1px solid #F3F4F6;">
+        <div style="font-size:13px;font-weight:700;color:#1D4ED8;letter-spacing:1px;">02 &middot; CONFLICTS</div>
+        <h3 style="font-size:26px;font-weight:800;color:#111827;margin:6px 0 10px;">Doubtful rows are listed, not imported</h3>
+        <p style="font-size:16px;line-height:1.7;color:#4B5563;margin:0 0 18px;">A reference that belongs to a product with another name, a name that belongs to another reference, a row that matches no product: each is listed with the reason, and nothing is created.</p>
+        <img src="assets/screenshots/si_update_02_result.png" style="width:100%;border-radius:10px;border:1px solid #E5E7EB;"/>
+    </div>
+    <div style="padding:40px 0;">
+        <h2 style="text-align:center;font-size:32px;font-weight:800;color:#111827;margin:0 0 28px;">Three steps</h2>
+        <div style="display:flex;flex-wrap:wrap;margin:0 -8px;">
+            <div style="flex:1 1 280px;margin:8px;text-align:center;padding:22px;border:1px solid #E5E7EB;border-radius:14px;">
+                <div style="width:46px;height:46px;line-height:46px;border-radius:50%;background:#1D4ED8;color:#fff;font-weight:800;font-size:20px;margin:0 auto 12px;">1</div>
+                <div style="font-weight:700;font-size:17px;color:#111827;">Open Smart Import</div>
+                <div style="font-size:14px;color:#6B7280;margin-top:6px;">Products &rsaquo; gear menu &rsaquo; <b>Smart Import</b>.</div></div>
+            <div style="flex:1 1 280px;margin:8px;text-align:center;padding:22px;border:1px solid #E5E7EB;border-radius:14px;">
+                <div style="width:46px;height:46px;line-height:46px;border-radius:50%;background:#875A7B;color:#fff;font-weight:800;font-size:20px;margin:0 auto 12px;">2</div>
+                <div style="font-weight:700;font-size:17px;color:#111827;">Choose the file and the key</div>
+                <div style="font-size:14px;color:#6B7280;margin-top:6px;">Pick &ldquo;Internal Reference + Name&rdquo; and the columns.</div></div>
+            <div style="flex:1 1 280px;margin:8px;text-align:center;padding:22px;border:1px solid #E5E7EB;border-radius:14px;">
+                <div style="width:46px;height:46px;line-height:46px;border-radius:50%;background:#1D4ED8;color:#fff;font-weight:800;font-size:20px;margin:0 auto 12px;">3</div>
+                <div style="font-weight:700;font-size:17px;color:#111827;">Check &amp; update</div>
+                <div style="font-size:14px;color:#6B7280;margin-top:6px;">Review conflicts and unmatched rows, update.</div></div>
+        </div>
+    </div>
+    <div style="padding:20px 0 40px;">
+        <div style="background:#F9FAFB;border-radius:16px;padding:28px;">
+            <h3 style="font-size:22px;font-weight:800;color:#111827;margin:0 0 14px;">Built properly for Odoo 20</h3>
+            <div style="display:flex;flex-wrap:wrap;font-size:15px;line-height:1.9;color:#374151;">
+                <div style="flex:1 1 400px;padding-right:16px;">
+                    &#8226; Installs Smart Import: Products, Paste from Excel and the Smart Import engine with it<br/>
+                    &#8226; Import can't start while the key columns are not chosen<br/>
+                </div>
+                <div style="flex:1 1 400px;padding-right:16px;">
+                    &#8226; Every import kept as a job, with its file and its errors<br/>
+                    &#8226; Community and Enterprise, on-premise and Odoo.sh<br/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="padding:10px 0 40px;">
+        <h2 style="text-align:center;font-size:28px;font-weight:800;color:#111827;margin:0 0 24px;">Works well with</h2>
+        <div style="display:flex;flex-wrap:wrap;margin:0 -8px;">
+            <div style="flex:1 1 300px;margin:8px;border:1px solid #E5E7EB;border-radius:14px;padding:18px 20px;">
+                <div style="font-weight:700;font-size:16px;color:#1D4ED8;">Export with Pictures</div>
+                <div style="font-size:14px;color:#6B7280;line-height:1.6;margin-top:4px;">Export the products to Excel, change them, update them back with this key.</div></div>
+        </div>
+    </div>
+    <div style="padding:30px 0 20px;max-width:900px;margin:0 auto;">
+        <h2 style="text-align:center;font-size:32px;font-weight:800;color:#111827;margin:0 0 26px;">FAQ</h2>
+        <div style="border:1px solid #E5E7EB;border-radius:12px;padding:18px 20px;margin-bottom:12px;">
+            <div style="font-weight:700;font-size:16px;color:#111827;">What happens to a row that matches no product?</div>
+            <div style="font-size:15px;color:#4B5563;line-height:1.7;margin-top:6px;">With &ldquo;Update the existing records only&rdquo; it is listed and nothing is created.</div></div>
+        <div style="border:1px solid #E5E7EB;border-radius:12px;padding:18px 20px;margin-bottom:12px;">
+            <div style="font-weight:700;font-size:16px;color:#111827;">Can the name or the internal reference be changed by the file?</div>
+            <div style="font-size:15px;color:#4B5563;line-height:1.7;margin-top:6px;">No. They are the key: they are kept as they are.</div></div>
+        <div style="border:1px solid #E5E7EB;border-radius:12px;padding:18px 20px;margin-bottom:12px;">
+            <div style="font-weight:700;font-size:16px;color:#111827;">Does it work on Odoo Online?</div>
+            <div style="font-size:15px;color:#4B5563;line-height:1.7;margin-top:6px;">No: Odoo Online does not accept third-party modules. It works on Odoo.sh and on-premise, Community and Enterprise.</div></div>
+    </div>
+    <div style="text-align:center;padding:40px 20px;margin:20px 0 40px;background:#1D4ED8;border-radius:18px;color:#fff;">
+        <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;color:#fff;">Need help or an adaptation?</h2>
+        <p style="font-size:17px;margin:0 0 14px;color:#fff;">Free support for installation and configuration questions.</p>
+        <p style="font-size:18px;font-weight:700;margin:0;color:#fff;">&#9993; <a href="mailto:18438630181@163.com" style="color:#fff;">18438630181@163.com</a></p>
+    </div>
+
+</div>
+</section>

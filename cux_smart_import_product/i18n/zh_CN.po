@@ -66,5 +66,5 @@ msgstr "智能导入引擎"
 
 #. module: cux_smart_import_product
 #: model:ir.module.module,shortdesc:base.module_cux_smart_import_product
-msgid "Smart Import: Products"
+msgid "Smart Import: Products | Import Products from Excel with Images"
 msgstr "智能导入：产品"

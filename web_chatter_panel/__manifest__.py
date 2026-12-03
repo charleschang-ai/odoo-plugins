@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Web Chatter Panel',
+    'name': 'Chatter Panel | Resizable & Collapsible Side Chatter',
     'summary': 'Narrower, draggable and collapsible side chatter on form views',
     'description': """
 Odoo 20 places the form chatter as a side panel on wide screens
@@ -18,7 +18,10 @@ native bottom chatter is left untouched.
 """,
     'version': '20.0.1.0.0',
     'category': 'Extra Tools',
-    'author': 'AstaCRM',
+    'author': 'Don Shan',
+    'maintainer': 'Don Shan',
+    'website': '',
+    'support': '18438630181@163.com',
     'license': 'LGPL-3',
     'depends': ['mail'],
     'assets': {
@@ -31,4 +34,7 @@ native bottom chatter is left untouched.
     },
     'installable': True,
     'application': False,
+    'images': ['static/description/banner.png'],
+    'price': 9,
+    'currency': 'USD',
 }

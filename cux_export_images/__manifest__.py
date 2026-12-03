@@ -1,5 +1,5 @@
 {
-    "name": "Export with Pictures",
+    "name": "Export with Pictures | Excel Export with Product Images",
     "version": "20.0.1.0.0",
     "category": "Productivity",
     "summary": "The Excel export of the lists writes the pictures of image fields, and the extra media of a "
@@ -25,10 +25,16 @@ templates. The CSV export is unchanged. Smart Import reads such a file back:
 export the records, change them in Excel or WPS, and import the file to update
 them.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["web"],
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }

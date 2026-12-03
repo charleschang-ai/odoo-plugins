@@ -515,7 +515,6 @@ msgstr "Odoo 数据"
 #: code:addons/cux_spreadsheet/static/src/assets/spreadsheet_action_loader.js:0
 #: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
 #: model:ir.model,name:cux_spreadsheet.model_cux_spreadsheet
-#: model:ir.module.module,shortdesc:base.module_cux_spreadsheet
 #: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
 msgid "Online Spreadsheet"
 msgstr "在线表格"
@@ -1075,3 +1074,8 @@ msgstr "例如：2027 年价格表"
 #: model:ir.model,name:cux_spreadsheet.model_ir_websocket
 msgid "websocket message handling"
 msgstr "websocket 消息处理"
+
+#. module: cux_spreadsheet
+#: model:ir.module.module,shortdesc:base.module_cux_spreadsheet
+msgid "Online Spreadsheet | Edit Excel Attachments Online, Collaborative"
+msgstr "在线表格"

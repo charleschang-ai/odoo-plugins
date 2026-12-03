@@ -1,5 +1,5 @@
 {
-    "name": "Word Preview",
+    "name": "Word Preview | Preview DOC/DOCX Attachments in Chatter",
     "version": "20.0.1.0.0",
     "category": "Productivity",
     "summary": "Preview the Word attachments (.doc, .docx) of any document in the browser.",
@@ -34,7 +34,10 @@ the system parameter ``cux_doc_preview.soffice_path``. Other parameters:
 ``cux_doc_preview.timeout`` (seconds, default 60) and
 ``cux_doc_preview.max_size_mb`` (default 50).
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["mail"],
     "assets": {
@@ -45,4 +48,7 @@ the system parameter ``cux_doc_preview.soffice_path``. Other parameters:
     "installable": True,
     "application": False,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 9,
+    "currency": "USD",
 }

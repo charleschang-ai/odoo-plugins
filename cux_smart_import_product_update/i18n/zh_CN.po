@@ -104,7 +104,7 @@ msgstr "智能导入任务"
 
 #. module: cux_smart_import_product_update
 #: model:ir.module.module,shortdesc:base.module_cux_smart_import_product_update
-msgid "Smart Import: Product Updates"
+msgid "Smart Import: Product Updates | Bulk Update Products from Excel"
 msgstr "智能导入：产品更新"
 
 #. module: cux_smart_import_product_update

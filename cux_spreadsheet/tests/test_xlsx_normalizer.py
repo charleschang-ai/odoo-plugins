@@ -1,4 +1,7 @@
+import io
 import re
+
+import xlsxwriter
 
 from odoo.tests import BaseCase, tagged
 
@@ -184,6 +187,67 @@ class TestXlsxNormalizer(BaseCase):
         self.assertEqual(count, 1)
         self.assertIn('<f>TEXT(TODAY(),"m\\月")</f>', fixed)
         self.assertIn('<f>A1&amp;""</f>', fixed)
+
+    def _openpyxl_parts(self, fill):
+        import openpyxl  # noqa: PLC0415
+
+        workbook = openpyxl.Workbook()
+        fill(workbook.active)
+        stream = io.BytesIO()
+        workbook.save(stream)
+        parts, _images = xlsx.unzip_xlsx(stream.getvalue())
+        return parts
+
+    def test_text_format_cells_keep_their_text(self):
+        # o-spreadsheet keeps the content of text-format cells as it is: an
+        # apostrophe added to keep "0012" as text would be shown there
+        stream = io.BytesIO()
+        workbook = xlsxwriter.Workbook(stream, {"in_memory": True})
+        sheet = workbook.add_worksheet()
+        text = workbook.add_format({"num_format": "@"})
+        sheet.write_string("A1", "0012", text)
+        sheet.write_string("A2", "0012")  # same shared string, general format
+        sheet.write_string("A3", "螺丝M6", text)
+        workbook.close()
+        parts, _images = xlsx.unzip_xlsx(stream.getvalue())
+        self.assertTrue(xlsx.text_styles(parts["xl/styles.xml"]))
+
+        stats = xlsx.normalize_parts(parts)
+        sheet = parts[SHEET]
+        self.assertRegex(sheet, r'<c r="A1"[^>]* t="str"[^>]*><v>0012</v></c>')
+        self.assertRegex(sheet, r'<c r="A2"[^>]* t="s"')
+        self.assertIn("<t>'0012</t>", parts["xl/sharedStrings.xml"])
+        self.assertRegex(sheet, r'<c r="A3"[^>]* t="s"')
+        self.assertEqual(stats["text_format_cells"], 1)
+
+        # inline strings (openpyxl writes them)
+        inline = ('<sheetData><row r="1"><c r="A1" s="3" t="inlineStr"><is><t>0056</t></is></c>'
+                  '<c r="B1" t="inlineStr"><is><t>0056</t></is></c></row></sheetData>')
+        fixed, _count = xlsx.fix_inline_strings(inline, {"3"})
+        self.assertIn('<c r="A1" s="3" t="str"><v>0056</v></c>', fixed)
+        self.assertIn('<c r="B1" t="str"><v>\'0056</v></c>', fixed)
+
+    def test_colors_are_opaque(self):
+        from openpyxl.styles import Font, PatternFill  # noqa: PLC0415
+
+        def fill(sheet):
+            sheet["A1"] = "Title"
+            sheet["A1"].font = Font(bold=True, color="1F4E79")
+            sheet["A2"] = "Header"
+            sheet["A2"].font = Font(color="FFFFFF")
+            sheet["A2"].fill = PatternFill("solid", fgColor="2F75B5")
+
+        parts = self._openpyxl_parts(fill)
+        # openpyxl writes a transparent alpha, that Excel ignores
+        self.assertIn('rgb="001F4E79"', parts["xl/styles.xml"])
+        stats = xlsx.normalize_parts(parts)
+        styles = parts["xl/styles.xml"]
+        self.assertNotRegex(styles, r'rgb="(?!FF)[0-9A-Fa-f]{2}')
+        for color in ("FF1F4E79", "FFFFFFFF", "FF2F75B5"):
+            self.assertIn(f'rgb="{color}"', styles)
+        self.assertGreaterEqual(stats["opaque_colors"], 3)
+        self.assertEqual(xlsx.opaque_colors('<color rgb="FF112233"/><color theme="1"/>'),
+                         ('<color rgb="FF112233"/><color theme="1"/>', 0))
 
     def test_fix_exported_files(self):
         files = [

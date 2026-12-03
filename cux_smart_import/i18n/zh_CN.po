@@ -731,7 +731,6 @@ msgstr "工作表"
 #. odoo-javascript
 #: code:addons/cux_smart_import/static/src/cog_menu_item.xml:0
 #: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
-#: model:ir.module.module,shortdesc:base.module_cux_smart_import
 #: model:ir.ui.menu,name:cux_smart_import.cux_smart_import_menu
 msgid "Smart Import"
 msgstr "智能导入"
@@ -1359,3 +1358,8 @@ msgid ""
 "The total of the file is %(file)s, the lines come to %(amount)s: check the "
 "prices and quantities."
 msgstr "文件合计为 %(file)s，明细金额为 %(amount)s：请检查单价和数量。"
+
+#. module: cux_smart_import
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import
+msgid "Smart Import | Import Excel, Word & PDF with Pictures"
+msgstr "智能导入"

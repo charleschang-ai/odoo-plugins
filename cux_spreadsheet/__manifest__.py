@@ -1,5 +1,5 @@
 {
-    "name": "Online Spreadsheet",
+    "name": "Online Spreadsheet | Edit Excel Attachments Online, Collaborative",
     "version": "20.0.1.2.0",
     "category": "Productivity",
     "summary": "Open the Excel attachments of any document online: edit them in a spreadsheet, "
@@ -63,7 +63,10 @@ spreadsheet engine of Odoo Community (o-spreadsheet).
 * "Back", at the left of the editor's top bar, returns to the page the
   spreadsheet was opened from.
 """,
-    "author": "odoo-business",
+    "author": "Don Shan",
+    "maintainer": "Don Shan",
+    "website": "",
+    "support": "18438630181@163.com",
     "license": "LGPL-3",
     "depends": ["bus", "mail", "spreadsheet"],
     "data": [
@@ -86,4 +89,7 @@ spreadsheet engine of Odoo Community (o-spreadsheet).
     "installable": True,
     "application": True,
     "auto_install": False,
+    "images": ["static/description/banner.png"],
+    "price": 15,
+    "currency": "USD",
 }
