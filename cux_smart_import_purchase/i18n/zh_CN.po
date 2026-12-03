@@ -1,0 +1,64 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* cux_smart_import_purchase
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 07:18+0000\n"
+"PO-Revision-Date: 2026-11-27 07:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_smart_import_purchase
+#: model:ir.module.module,description:base.module_cux_smart_import_purchase
+msgid ""
+"\n"
+"Smart Import: Purchase Orders\n"
+"=============================\n"
+"\n"
+"\"Smart Import\" in the gear menu of the requests for quotation and purchase\n"
+"orders: choose the quotation a vendor sent, in its own layout (Excel, CSV,\n"
+"Word or a PDF printed from a program).\n"
+"\n"
+"* The vendor, the vendor's quotation number and the delivery date are read\n"
+"  above the table (\"供应商：\", \"报价单号：\", \"Quotation No:\", ...); the vendor\n"
+"  is found by name, also in the letterhead, and the choice made by hand is\n"
+"  remembered.\n"
+"* The lines are matched like \"Paste from Excel\": products by code, barcode or\n"
+"  name (names learned per vendor), quantities, units, prices and discounts.\n"
+"* The total of the file is compared with the total of the new order.\n"
+"* The file and its notes are kept in the chatter of the order. The order is a\n"
+"  draft: nothing is confirmed or sent.\n"
+msgstr "\n智能导入：采购订单\n==================\n\n在询价单和采购订单列表的齿轮菜单中点“智能导入”：直接选择供应商发来的报价单，不论其格式（Excel、CSV、Word 或由软件导出的 PDF）。\n\n* 从表格上方读取供应商、供应商报价单号和交货日期（“供应商：”“报价单号：”“Quotation No:”等）；供应商按名称查找，也会在抬头中查找，手工选择过的会被记住。\n* 明细行的匹配与“从 Excel 粘贴”相同：产品按编码、条码或名称匹配（按供应商记住叫法），以及数量、单位、单价和折扣。\n* 文件合计与新订单的合计进行核对。\n* 原文件和备注保存在订单的沟通记录中。订单为草稿：不会自动确认或发送。\n"
+
+#. module: cux_smart_import_purchase
+#: model:ir.model.fields,field_description:cux_smart_import_purchase.field_cux_smart_import_engine__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_smart_import_purchase
+#: model:ir.model.fields,field_description:cux_smart_import_purchase.field_cux_smart_import_engine__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_smart_import_purchase
+#: model:ir.model,name:cux_smart_import_purchase.model_cux_smart_import_engine
+msgid "Smart Import Engine"
+msgstr "智能导入引擎"
+
+#. module: cux_smart_import_purchase
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import_purchase
+msgid "Smart Import: Purchase Orders"
+msgstr "智能导入：采购订单"
+
+#. module: cux_smart_import_purchase
+#: model:ir.module.module,summary:base.module_cux_smart_import_purchase
+msgid ""
+"Turn a vendor's quotation (Excel, Word or PDF) into a draft request for "
+"quotation."
+msgstr "把供应商的报价单（Excel、Word 或 PDF）转成草稿询价单。"

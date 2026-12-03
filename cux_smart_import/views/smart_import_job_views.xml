@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cux_smart_import_job_view_list" model="ir.ui.view">
+        <field name="name">cux.smart.import.job.list</field>
+        <field name="model">cux.smart.import.job</field>
+        <field name="arch" type="xml">
+            <list string="Import Jobs" create="0" decoration-muted="state == 'undone'" decoration-warning="error_count">
+                <field name="create_date" string="Date"/>
+                <field name="name"/>
+                <field name="res_model_name"/>
+                <field name="sheet_name" optional="hide"/>
+                <field name="created_count"/>
+                <field name="updated_count"/>
+                <field name="image_count"/>
+                <field name="error_count"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_smart_import_job_view_form" model="ir.ui.view">
+        <field name="name">cux.smart.import.job.form</field>
+        <field name="model">cux.smart.import.job</field>
+        <field name="arch" type="xml">
+            <form string="Import Job" create="0" edit="0">
+                <header>
+                    <button name="action_undo" type="object" string="Undo" invisible="state != 'done'"
+                            confirm="Delete the records created by this import? Updated records keep their new values."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_records" type="object" class="oe_stat_button" icon="fa-list"
+                                invisible="not created_count and not updated_count">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Records</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="res_model_name"/>
+                            <field name="attachment_id"/>
+                            <field name="sheet_name"/>
+                            <field name="header_row"/>
+                            <field name="mode"/>
+                            <field name="key_field" invisible="mode != 'upsert'"/>
+                        </group>
+                        <group>
+                            <field name="created_count"/>
+                            <field name="updated_count"/>
+                            <field name="image_count"/>
+                            <field name="error_count"/>
+                            <field name="user_id"/>
+                            <field name="create_date" string="Date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="log" nolabel="1" placeholder="No message."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cux_smart_import_job_view_search" model="ir.ui.view">
+        <field name="name">cux.smart.import.job.search</field>
+        <field name="model">cux.smart.import.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="user_id"/>
+                <filter name="my_jobs" string="My Imports" domain="[('user_id', '=', uid)]"/>
+                <filter name="with_errors" string="With Errors" domain="[('error_count', '>', 0)]"/>
+                <group>
+                    <filter name="group_res_model" string="Model" context="{'group_by': 'res_model'}"/>
+                    <filter name="group_user" string="Imported By" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cux_smart_import_job_action" model="ir.actions.act_window">
+        <field name="name">Import Jobs</field>
+        <field name="res_model">cux.smart.import.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '!=', 'draft')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No file imported yet</p>
+            <p>Use "Smart Import" in the gear menu of a product list to import an Excel or CSV file. Every import is listed here, with its errors and an "Undo" button.</p>
+        </field>
+    </record>
+
+    <menuitem id="cux_smart_import_menu" name="Smart Import" parent="base.menu_custom" sequence="96"/>
+    <menuitem id="cux_smart_import_job_menu" action="cux_smart_import_job_action" parent="cux_smart_import_menu" sequence="10"/>
+
+</odoo>

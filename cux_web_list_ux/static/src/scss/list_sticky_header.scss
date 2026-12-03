@@ -1,0 +1,23 @@
+// Freeze the column headers of x2many lists embedded in form views.
+//
+// The web client already makes list headers sticky (thead is
+// `position: sticky` in list_renderer.scss), but inside a form view the
+// renderer is wrapped in a `table-responsive` container (overflow-x: auto):
+// sticky positioning is then confined to that container, which only ever
+// scrolls horizontally — the vertical scrolling happens on the form's
+// `.o_content` — so the header never sticks. Capping the renderer's height
+// turns it into the vertical scroll container, which makes the native
+// sticky header effective.
+@media (min-width: 768px) {
+    .o_form_view .o_field_x2many.o_field_x2many_list .o_list_renderer {
+        max-height: var(--CuxListUx-x2many-max-height, 65vh);
+        overflow-y: auto;
+
+        // The form view lowers the thead z-index to 0 (form_controller.scss);
+        // restore the list view default so the sticky header paints above
+        // positioned cell content while the lines scroll under it.
+        .o_list_table thead {
+            z-index: 1;
+        }
+    }
+}

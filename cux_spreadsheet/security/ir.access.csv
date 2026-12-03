@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_cux_spreadsheet_read,cux.spreadsheet.read,cux.spreadsheet,base.group_user,r,"[('res_access_read', '=', True)]"
+access_cux_spreadsheet_write,cux.spreadsheet.write,cux.spreadsheet,base.group_user,cud,"[('res_access_write', '=', True)]"
+access_cux_spreadsheet_version_read,cux.spreadsheet.version.read,cux.spreadsheet.version,base.group_user,r,"[('spreadsheet_id.res_access_read', '=', True)]"
+access_cux_spreadsheet_revision_system,cux.spreadsheet.revision.system,cux.spreadsheet.revision,base.group_system,crud,

@@ -1,0 +1,1382 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 10:21+0000\n"
+"PO-Revision-Date: 2026-11-27 10:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_excel_paste
+#: model:ir.module.module,description:base.module_cux_excel_paste
+msgid ""
+"\n"
+"Paste from Excel\n"
+"================\n"
+"\n"
+"Copy a block of cells in Excel (or WPS, Google Sheets, LibreOffice) and paste\n"
+"it into Odoo: no file to save, no import template to prepare.\n"
+"\n"
+"Where\n"
+"-----\n"
+"* Into the lines of any document being edited (sales order, request for\n"
+"  quotation, invoice, bill, picking, ...): every one2many list of a form gets a\n"
+"  \"Paste from Excel\" button next to \"Add a line\", and Ctrl+V with several\n"
+"  cells on the list opens the paste dialog. The pasted rows become new lines\n"
+"  of the unsaved document: nothing is written until the document is saved, and\n"
+"  discarding the changes removes them.\n"
+"* Into list views of the models allowed in the settings (products and contacts\n"
+"  by default): \"Paste from Excel\" in the cog menu, or Ctrl+V on the list. The\n"
+"  records are created right away, with an \"Undo\" button on the confirmation.\n"
+"\n"
+"Columns\n"
+"-------\n"
+"* The header row is optional: it is detected, and its titles are matched with\n"
+"  the column labels of the list and common synonyms (Chinese and English:\n"
+"  品名, 数量, 单价, Qty, Unit Price, ...).\n"
+"* Without header, the columns are recognized from their content: a column whose\n"
+"  values are found as products is the product, a column equal to the product of\n"
+"  two others is a line total (ignored), integers are quantities, decimals are\n"
+"  prices, percentages are discounts, dates are dates, long texts describe the line.\n"
+"* The column order of the list does not matter: every pasted column has a\n"
+"  searchable drop-down, with the suggested fields first, then the columns of\n"
+"  the list, its hidden columns and every other writable field of the model,\n"
+"  custom fields included. A column pasted into a field the list does not show\n"
+"  is saved all the same.\n"
+"* Headers are matched with the field labels in every installed language and\n"
+"  in 18 more languages read from the translations shipped with the modules\n"
+"  (Traditional Chinese, Japanese, Korean, Vietnamese, Thai, German, French,\n"
+"  Spanish, ...), the technical names and a vocabulary of usual titles in\n"
+"  these languages; brackets (\"单价(元)\") and near spellings (\"物料编号\") are\n"
+"  understood, and a header must fit the content of its column (a date never\n"
+"  goes into a number).\n"
+"* Traditional Chinese and Japanese kanji are compared as Simplified Chinese,\n"
+"  accents and full-width characters are ignored: \"數量\", \"単価\", \"Quantité\" and\n"
+"  \"ＱＴＹ\" are recognized, and a product pasted as \"辦公桌\" finds \"办公桌\".\n"
+"* A corrected layout is remembered, per customer or vendor and per list, so the\n"
+"  next paste with the same columns is mapped right away.\n"
+"* The title of a column whose field was changed by hand is learned on its own:\n"
+"  it is understood the same way in any later spreadsheet, whatever the other\n"
+"  columns.\n"
+"\n"
+"Values\n"
+"------\n"
+"* Numbers with thousands separators, currency symbols, units (\"10 pcs\", \"10个\"),\n"
+"  percentages, full-width digits; dates in the usual formats (2026/11/27,\n"
+"  27.11.2026, 2026年11月27日, Excel serial numbers); yes/no; selection labels.\n"
+"* Records (products, units, taxes, accounts, ...) are found by internal\n"
+"  reference, barcode or name, then by a partial name. A cell that matches no\n"
+"  record or several records is shown in red with the candidates: the record\n"
+"  picked by hand is remembered for this customer or vendor.\n"
+"* Total rows (\"合计\", \"Total\") are skipped.\n"
+"\n"
+"Problems are never dropped silently\n"
+"-----------------------------------\n"
+"* A cell whose content cannot be read (a number, a date, a record that is not\n"
+"  found) makes its row an error: the row is not added with a value missing.\n"
+"* The rows with a problem are counted, can be shown alone (\"Problems\"), fixed\n"
+"  in place, or left out with \"Skip these rows\". Adding while problems remain\n"
+"  asks for a confirmation first.\n"
+"* The values of a column that cannot be used are handled together with\n"
+"  \"Handle them all\": for each distinct value, create the record from its name,\n"
+"  create it from its form, pick an existing record, leave the cells empty\n"
+"  (the rows are added without this value) or skip the rows; \"Apply to all\"\n"
+"  gives one choice to every value. Records that need more than a name\n"
+"  (accounts, taxes, units, ...) are only created from their form.\n"
+"* A row that fails when it is added (refused by the server, a record deleted\n"
+"  in the meantime) does not stop the others: they are added, while the failed\n"
+"  rows stay in the dialog with the reason, to be fixed and added again, or\n"
+"  skipped.\n"
+"\n"
+"Accounting\n"
+"----------\n"
+"* Journal items: 科目 / 摘要 / 借方 / 贷方 / 往来单位 are recognized; accounts are\n"
+"  found by code (\"1001\"), by name, or by \"code name\"; a line of an invoice or\n"
+"  of an entry may have no product.\n"
+"* Taxes are found by their rate (\"13%\") among the sales taxes on a sales\n"
+"  document and the purchase taxes on a purchase document.\n"
+"* Products are also found by the code or name their vendor uses (vendor\n"
+"  pricelists) on the documents of that vendor.\n"
+"* A total row at the bottom of the grid adds up the quantities and amounts of\n"
+"  the rows that will be added and compares them with the total row of the\n"
+"  pasted table; with debits and credits, it tells whether they balance.\n"
+"\n"
+"Same result as typing\n"
+"---------------------\n"
+"* The lines are computed server side through the standard onchanges, one field\n"
+"  at a time in the order a user would fill them (product, unit, quantity,\n"
+"  then price and description): prices from the pricelist, taxes, units and\n"
+"  descriptions are exactly those of a manual entry, while the pasted prices and\n"
+"  descriptions are kept.\n"
+"\n"
+"Memory\n"
+"------\n"
+"* Settings > Technical > Paste from Excel lists the remembered column layouts,\n"
+"  the learned column titles and the learned names, which can be corrected or\n"
+"  deleted.\n"
+msgstr ""
+"\n"
+"从 Excel 粘贴\n"
+"=============\n"
+"\n"
+"在 Excel（或 WPS、Google 表格、LibreOffice）中复制一块单元格，直接粘贴到 Odoo：\n"
+"不用另存文件，也不用准备导入模板。\n"
+"\n"
+"粘贴到哪里\n"
+"----------\n"
+"* 粘贴到正在编辑的任意单据的明细（销售订单、询价单、发票、账单、调拨单等）：\n"
+"  表单里每个一对多列表的“添加明细行”旁都有“从 Excel 粘贴”按钮，在列表上按\n"
+"  Ctrl+V 粘贴多个单元格也会打开粘贴对话框。粘贴的行成为未保存单据的新明细：\n"
+"  单据保存前不写入任何数据，放弃修改即可撤回。\n"
+"* 粘贴到设置中允许的模型的列表视图（默认为产品和联系人）：齿轮菜单中的“从 Excel\n"
+"  粘贴”，或在列表上按 Ctrl+V。记录会立即创建，完成提示上有“撤销”按钮。\n"
+"\n"
+"列\n"
+"--\n"
+"* 表头行可有可无：会自动识别，并按列表的列标题和常用同义词（中英文：品名、数量、\n"
+"  单价、Qty、Unit Price 等）匹配。\n"
+"* 没有表头时按内容识别：能找到产品的列是产品；等于另外两列乘积的列是行金额（忽略）；\n"
+"  整数是数量，小数是单价，百分比是折扣，日期是日期，较长的文字是描述。\n"
+"* 不依赖列表的列顺序：每个粘贴列都有可搜索的下拉框，最上面是推荐字段，然后是列表中的列、\n"
+"  隐藏的列，以及模型的其他全部可写字段（包括自定义字段）。对应到列表里没显示的字段，同样会保存。\n"
+"* 表头会与所有已安装语言的字段标签比对，并从各模块自带的翻译中读取另外 18 种语言的字段标签\n"
+"  （繁体中文、日文、韩文、越南文、泰文、德文、法文、西班牙文等），再加上技术名称和这些语言的常用标题词表；\n"
+"  能理解括号（“单价(元)”）和相近写法（“物料编号”），并且表头必须与该列内容相符（日期不会对到数字字段）。\n"
+"* 繁体字和日文汉字按简体比较，忽略重音和全角：“數量”“単価”“Quantité”“ＱＴＹ”都能识别，\n"
+"  粘贴的产品“辦公桌”也能找到“办公桌”。\n"
+"* 修改过的列对应会按客户或供应商、按列表记住，下次粘贴相同的列时直接对应好。\n"
+"* 手工改过字段的列，其列标题会被单独学习：以后任何表格里出现同样的列标题，都按同样方式理解。\n"
+"\n"
+"值\n"
+"--\n"
+"* 数字支持千分位、货币符号、单位（“10 pcs”“10个”）、百分比、全角数字；日期支持\n"
+"  常见格式（2026/11/27、27.11.2026、2026年11月27日、Excel 日期序号）；是/否；\n"
+"  选择项标签。\n"
+"* 记录（产品、单位、税、科目等）按内部参考、条码或名称查找，再按部分名称查找。\n"
+"  没有匹配或匹配到多条的单元格显示为红色并列出候选：手工选择的记录会按该客户或\n"
+"  供应商记住。\n"
+"* 合计行（“合计”“Total”）会被跳过。\n"
+"\n"
+"有问题的数据不会被悄悄丢掉\n"
+"--------------------------\n"
+"* 单元格有内容但读不懂（数字、日期、找不到的记录）时，该行即为出错行，不会带着缺失的值被添加。\n"
+"* 出错行会计数，可以单独查看（“有问题”）、就地处理，或用“略过这些行”排除。还有问题时点添加，\n"
+"  会先弹出确认提醒。\n"
+"* 一列中无法使用的值可以用“批量处理”一次处理：对每个不同的值，可按名称新建、通过表单新建、选择已有记录、\n"
+"  留空（这些行照常添加，只是不带这个值）或略过这些行；“全部设为”可一次给所有值同一种处理。\n"
+"  只有名称不够的记录（科目、税、单位等）只能通过表单新建。\n"
+"* 添加时某一行失败（服务器拒绝、记录在此期间被删除等）不会影响其他行：其他行照常添加，\n"
+"  失败的行留在对话框里并显示原因，可修改后再次添加，或略过。\n"
+"\n"
+"会计\n"
+"----\n"
+"* 日记账分录：识别 科目 / 摘要 / 借方 / 贷方 / 往来单位；科目可按编码（“1001”）、名称或“编码 名称”\n"
+"  查找；发票行和分录行可以没有产品。\n"
+"* 税按税率（“13%”）查找：销售单据里找销项税，采购单据里找进项税。\n"
+"* 在某供应商的单据上，产品还可以按该供应商使用的编码或名称（供应商价格表）查找。\n"
+"* 表格底部的合计行会汇总将被添加的行的数量和金额，并与粘贴表格里的合计行比对；\n"
+"  有借方和贷方时，会提示借贷是否平衡。\n"
+"\n"
+"与手工录入结果一致\n"
+"------------------\n"
+"* 明细在服务器端通过标准的 onchange 逐个字段计算，顺序与用户手工填写一致（产品、\n"
+"  单位、数量，然后是单价和描述）：价格表价格、税、单位和描述与手工录入完全相同，\n"
+"  同时保留粘贴的单价和描述。\n"
+"\n"
+"记忆\n"
+"----\n"
+"* 设置 > 技术 > 从 Excel 粘贴 中可以查看记住的列对应、已学习的列标题和已学习的名称，并可修改或删除。\n"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"%(added)s rows added, %(failed)s could not be: the reason is shown under "
+"each of them. Fix them and add them again, or skip them."
+msgstr "已添加 %(added)s 行，%(failed)s 行添加失败：原因显示在各行下方。请修改后再次添加，或略过这些行。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid ""
+"%(create)s to create, %(pick)s picked, %(blank)s left empty, %(skip)s "
+"skipped, %(left)s undecided"
+msgstr "新建 %(create)s，选择 %(pick)s，留空 %(blank)s，略过 %(skip)s，未处理 %(left)s"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "%(product)s has several variants: %(variant)s was used."
+msgstr "%(product)s 有多个变体：已使用 %(variant)s。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%(rows)s rows, %(columns)s columns"
+msgstr "%(rows)s 行，%(columns)s 列"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid ""
+"%(values)s values could not be used, in %(rows)s rows. Choose what to do "
+"with each of them, or with all of them at once."
+msgstr "有 %(values)s 个值无法使用，涉及 %(rows)s 行。请逐个选择处理方式，或用上方按钮一次全部处理。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s added"
+msgstr "已添加 %s 行"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "%s is missing."
+msgstr "缺少%s。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "%s lines added."
+msgstr "已添加 %s 行明细。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s need attention and will not be added"
+msgstr "%s 行需要处理，不会被添加"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s new records created when adding"
+msgstr "添加时将新建 %s 条记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s not matched"
+msgstr "%s 个未匹配"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s not readable"
+msgstr "%s 个无法识别"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s ready"
+msgstr "%s 行就绪"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "%s records created."
+msgstr "已创建 %s 条记录。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"%s rows have a problem and will not be added: fix them below, or skip them."
+msgstr "有 %s 行存在问题，不会被添加：请在下方处理，或略过这些行。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s rows still have a problem and will not be added."
+msgstr "还有 %s 行存在问题，不会被添加。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s rows were not added: paste them again to fix them."
+msgstr "有 %s 行没有添加：请重新粘贴这些行后修正。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "%s skipped"
+msgstr "%s 行已跳过"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_header.py:0
+msgid "(ignored)"
+msgstr "（忽略）"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "1 line added."
+msgstr "已添加 1 行明细。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "1 record created."
+msgstr "已创建 1 条记录。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "1 row has a problem and will not be added: fix it below, or skip it."
+msgstr "有 1 行存在问题，不会被添加：请在下方处理，或略过该行。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "1 row still has a problem and will not be added."
+msgstr "还有 1 行存在问题，不会被添加。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "= pasted total"
+msgstr "= 表内合计 ✓"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "A %s cannot be created from its name alone: create it from its form."
+msgstr "不能只凭名称新建%s：请通过表单新建。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Add %s lines"
+msgstr "添加 %s 行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Add 1 line"
+msgstr "添加 1 行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Add the %s other rows anyway?"
+msgstr "仍然添加其余 %s 行吗？"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Add the other row anyway?"
+msgstr "仍然添加另外 1 行吗？"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Added"
+msgstr "已添加"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "All (%s)"
+msgstr "全部 (%s)"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Apply"
+msgstr "应用"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Apply to all:"
+msgstr "全部设为："
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Cannot read “%(text)s” as %(kind)s."
+msgstr "无法将“%(text)s”识别为%(kind)s。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Change"
+msgstr "更换"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid ""
+"Check the field of each column: click a column title to choose among all the"
+" fields, or type to search one; clear it to ignore the column. Red cells "
+"cannot be used: pick or create the right record, leave the cell empty or "
+"skip the row, one by one or for a whole column at once. \"Change\" under a "
+"cell searches another record. The records to create are only created when "
+"the rows are added."
+msgstr ""
+"请检查每一列对应的字段：点击列标题可在全部字段中选择，也可以直接输入搜索；清空则忽略该列。红色单元格无法使用：可以选择或新建正确的记录、留空该单元格或略过该行，可逐个处理，也可以对整列一次处理。单元格下方的“更换”可以搜索其他记录。要新建的记录在点击添加时才会创建。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Choose for each value..."
+msgstr "逐个处理..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Choose..."
+msgstr "请选择..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Closest match for “%s”."
+msgstr "“%s”的最接近匹配。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Column %s"
+msgstr "第 %s 列"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__header
+msgid "Column Title"
+msgstr "列标题"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__header_preview
+msgid "Columns"
+msgstr "列"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Columns of the list"
+msgstr "列表中的列"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: cux_excel_paste
+#: model:ir.module.module,summary:base.module_cux_excel_paste
+msgid ""
+"Copy cells in Excel and paste them into the lines of any document, or into "
+"list views to create records, with automatic column matching."
+msgstr "在 Excel 中复制单元格，粘贴到任意单据的明细行，或粘贴到列表视图直接创建记录，自动识别列对应关系。"
+
+#. module: cux_excel_paste
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.res_config_settings_view_form
+msgid ""
+"Copy rows in Excel and paste them into the lines of a document, or into the "
+"list views below to create records"
+msgstr "在 Excel 中复制行，粘贴到单据明细中，或粘贴到下列列表视图中直接创建记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid ""
+"Copy the cells in Excel (with or without their header row), then press "
+"Ctrl+V in the box below."
+msgstr "在 Excel 中复制单元格（带不带表头行都可以），然后在下面的框中按 Ctrl+V。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Could not be added:"
+msgstr "添加失败："
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Create %s records"
+msgstr "创建 %s 条记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Create 1 record"
+msgstr "创建 1 条记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Create and edit..."
+msgstr "新建并编辑..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid "Create it"
+msgstr "新建"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Create them"
+msgstr "全部新建"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Create them (%s)"
+msgstr "全部新建（%s）"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Create this record"
+msgstr "新建这条记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Create: %s"
+msgstr "新建：%s"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__create_uid
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__create_uid
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__create_date
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__create_date
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Created only when the rows are added; each row can still be changed."
+msgstr "点击添加时才会新建；每一行仍可单独修改。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__partner_id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__partner_id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__partner_id
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_alias_view_search
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_header_view_search
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_layout_view_search
+msgid "Customer / Vendor"
+msgstr "客户 / 供应商"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Debits and credits balance"
+msgstr "借贷平衡 ✓"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Debits and credits differ by %s"
+msgstr "借贷不平，差额 %s"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__display_name
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_engine__display_name
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__display_name
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__display_name
+#: model:ir.model.fields,field_description:cux_excel_paste.field_ir_http__display_name
+#: model:ir.model.fields,field_description:cux_excel_paste.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_alias__partner_id
+msgid "Empty means the name is used for every partner."
+msgstr "为空表示该名称对所有业务伙伴通用。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_header__partner_id
+msgid "Empty means the title is understood this way for every partner."
+msgstr "为空表示该列标题对所有业务伙伴都这样理解。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__field_name
+msgid "Field"
+msgstr "字段"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_layout__mapping
+msgid ""
+"Field name for each pasted column: false when the user ignored it, null when"
+" no field was found for it (guessed again)."
+msgstr "每个粘贴列对应的字段：用户忽略的列为 false；没有找到字段的列为 null（下次重新识别）。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__has_header
+msgid "First Row Is a Header"
+msgstr "首行为表头"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "First row is a header"
+msgstr "首行是表头"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Go back and fix"
+msgstr "返回处理"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP 路由"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Handle all the values of this column..."
+msgstr "批量处理这一列的值..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Handle each row"
+msgstr "逐行处理"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__header_norm
+msgid "Header Norm"
+msgstr "规范化标题"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Hidden columns"
+msgstr "隐藏的列"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_engine__id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_ir_http__id
+#: model:ir.model.fields,field_description:cux_excel_paste.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Ignore this column"
+msgstr "忽略此列"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Ignored"
+msgstr "已忽略"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__write_uid
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__write_uid
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__write_date
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__write_date
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__last_used
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__last_used
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__last_used
+msgid "Last Used"
+msgstr "最近使用"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Layout remembered from a previous paste"
+msgstr "已沿用上次粘贴记住的列对应"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_layout__partner_id
+msgid ""
+"Layouts are remembered per commercial partner of the document; empty means "
+"the layout applies to any partner."
+msgstr "列对应按单据的商业伙伴分别记忆；为空表示适用于所有业务伙伴。"
+
+#. module: cux_excel_paste
+#: model:ir.actions.act_window,name:cux_excel_paste.cux_paste_header_action
+#: model:ir.ui.menu,name:cux_excel_paste.cux_paste_header_menu
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_header_view_list
+msgid "Learned Column Titles"
+msgstr "已学习的列标题"
+
+#. module: cux_excel_paste
+#: model:ir.actions.act_window,name:cux_excel_paste.cux_paste_alias_action
+#: model:ir.ui.menu,name:cux_excel_paste.cux_paste_alias_menu
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_alias_view_list
+msgid "Learned Names"
+msgstr "已学习的名称"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid "Leave the cell empty"
+msgstr "留空"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Leave them empty"
+msgstr "全部留空"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Leave this cell empty"
+msgstr "留空这个单元格"
+
+#. module: cux_excel_paste
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.res_config_settings_view_form
+msgid "List views where pasting creates records..."
+msgstr "粘贴后直接创建记录的列表视图..."
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Looks like a total row: it is not added."
+msgstr "看起来是合计行，不会被添加。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__field_label
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__mapping_display
+msgid "Mapped To"
+msgstr "对应字段"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__mapping
+msgid "Mapping"
+msgstr "列对应"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__record_display
+msgid "Matches"
+msgstr "对应记录"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Matching..."
+msgstr "正在匹配..."
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__res_model
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__res_model
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__res_model
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_alias_view_search
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_header_view_search
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_layout_view_search
+msgid "Model"
+msgstr "模型"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__name_norm
+msgid "Name Norm"
+msgstr "规范化名称"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_layout_action
+msgid "No column layout remembered yet"
+msgstr "还没有记住任何列对应"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_header_action
+msgid "No column title learned yet"
+msgstr "还没有学习任何列标题"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_alias_action
+msgid "No name learned yet"
+msgstr "还没有学习任何名称"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "No row to show with this filter."
+msgstr "当前筛选下没有行。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Not found: %s"
+msgstr "未找到：%s"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Nothing matches “%s”."
+msgstr "没有记录与“%s”匹配。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Only the first 1000 rows are used."
+msgstr "只使用前 1000 行。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Only the first 60 columns are used."
+msgstr "只使用前 60 列。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Other fields"
+msgstr "其他字段"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/cog_menu_item.xml:0
+#: code:addons/cux_excel_paste/static/src/js/list_renderer_patch.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+#: model:ir.module.module,shortdesc:base.module_cux_excel_paste
+#: model:ir.ui.menu,name:cux_excel_paste.cux_paste_menu
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.res_config_settings_view_form
+msgid "Paste from Excel"
+msgstr "从 Excel 粘贴"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_cux_paste_engine
+msgid "Paste from Excel Engine"
+msgstr "Excel 粘贴引擎"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_res_config_settings__cux_paste_list_model_ids
+msgid "Paste from Excel in List Views"
+msgstr "在列表视图中从 Excel 粘贴"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Paste from Excel: %s"
+msgstr "从 Excel 粘贴：%s"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_cux_paste_header
+msgid "Paste from Excel: Learned Column Title"
+msgstr "Excel 粘贴：已学习的列标题"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_cux_paste_alias
+msgid "Paste from Excel: Learned Name"
+msgstr "Excel 粘贴：已学习的名称"
+
+#. module: cux_excel_paste
+#: model:ir.model,name:cux_excel_paste.model_cux_paste_layout
+msgid "Paste from Excel: Remembered Column Layout"
+msgstr "Excel 粘贴：记住的列对应"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Paste here..."
+msgstr "粘贴到这里..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Paste other cells"
+msgstr "重新粘贴"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__context_key
+msgid "Pasted Into"
+msgstr "粘贴位置"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__name
+msgid "Pasted Text"
+msgstr "粘贴的文字"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Pasted value"
+msgstr "粘贴的值"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_res_config_settings__cux_paste_list_model_ids
+msgid ""
+"Pasting rows into the list view of these models creates the records "
+"directly. Pasting into the lines of a document (sales order, invoice, ...) "
+"is always available, and only adds lines to the unsaved document."
+msgstr "在这些模型的列表视图中粘贴会直接创建记录。粘贴到单据明细（销售订单、发票等）始终可用，且只是在未保存的单据中添加明细行。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid "Pick an existing record..."
+msgstr "选择已有记录..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"Pictures in cells: only their number is copied, not the picture itself."
+msgstr "单元格图片：复制时只带了图片编号，没有图片本身。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Problems (%s)"
+msgstr "有问题 (%s)"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid "Quick search: %s"
+msgstr "快速搜索：%s"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__res_id
+msgid "Record ID"
+msgstr "记录 ID"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Records can only be created for a many2one field."
+msgstr "只能为多对一字段新建记录。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Records not found:"
+msgstr "找不到的记录："
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Records that may match"
+msgstr "可能匹配的记录"
+
+#. module: cux_excel_paste
+#: model:ir.actions.act_window,name:cux_excel_paste.cux_paste_layout_action
+#: model:ir.ui.menu,name:cux_excel_paste.cux_paste_layout_menu
+#: model_terms:ir.ui.view,arch_db:cux_excel_paste.cux_paste_layout_view_list
+msgid "Remembered Column Layouts"
+msgstr "记住的列对应"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Restore the skipped rows"
+msgstr "恢复略过的行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Rows"
+msgstr "行数"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Rows with a problem"
+msgstr "有问题的行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Search a field..."
+msgstr "搜索字段..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Search another record, or create one"
+msgstr "搜索其他记录，或新建一条"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Search more..."
+msgstr "搜索更多..."
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Select: %s"
+msgstr "选择：%s"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Several records match “%s”: pick one."
+msgstr "有多条记录与“%s”匹配，请选择一条。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Show them"
+msgstr "只看这些行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Shown as problems below, to handle row by row."
+msgstr "在下方显示为问题，逐行处理。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__signature
+msgid "Signature"
+msgstr "特征"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Skip the rows"
+msgstr "跳过这些行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Skip the rows (%s)"
+msgstr "跳过这些行（%s）"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Skip their rows"
+msgstr "略过对应的行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Skip them and add"
+msgstr "略过并添加"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Skip these rows"
+msgstr "略过这些行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "Suggested"
+msgstr "推荐"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_header__field_name
+msgid "Technical name of the field; empty to ignore the column."
+msgstr "字段的技术名称；为空表示忽略该列。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid ""
+"The %(field)s of this row no longer exists: it may have been deleted. Pick "
+"it again."
+msgstr "这一行的%(field)s已不存在，可能已被删除。请重新选择。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"The clipboard holds no cells. Copy the cells in Excel, then paste them here."
+msgstr "剪贴板中没有单元格。请先在 Excel 中复制单元格，再粘贴到这里。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,help:cux_excel_paste.field_cux_paste_layout__context_key
+msgid ""
+"The list the rows were pasted into: '<parent model>.<field>' for the lines "
+"of a document, 'list' for a list view."
+msgstr "粘贴到的列表：单据明细为“<父模型>.<字段>”，列表视图为“list”。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"The records not found are created when the rows are added (not before): %s. "
+"A value that looks like several existing records is left to choose; records "
+"that need more than a name (accounts, taxes, units) cannot be created this "
+"way."
+msgstr ""
+"找不到的记录在点击添加时才新建（之前不会创建）：%s。与多条已有记录相似的值仍需手动选择；只有名称不够的记录（科目、税、单位）不能这样新建。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"The rows of the records not found are left out. Tick a row to handle it: "
+"pick or create its record."
+msgstr "找不到记录的行不会被添加。勾选某一行可单独处理：选择或新建它的记录。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid ""
+"The rows of the records not found are shown as problems: pick, create or "
+"skip them one by one."
+msgstr "找不到记录的行显示为问题：逐行选择、新建或略过。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Their rows are left out; tick a row to handle it."
+msgstr "这些行不会被添加；勾选某一行可单独处理。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid ""
+"This cell holds a picture of the spreadsheet: only its number is copied, it "
+"cannot be pasted here."
+msgstr "这个单元格是表格里的图片：复制时只带了图片编号，不能粘贴到这里。"
+
+#. module: cux_excel_paste
+#: model:ir.model.constraint,message:cux_excel_paste.constraint_cux_paste_layout_signature_uniq
+msgid "This column layout is already remembered."
+msgstr "该列对应已被记住。"
+
+#. module: cux_excel_paste
+#: model:ir.model.constraint,message:cux_excel_paste.constraint_cux_paste_header_header_uniq
+msgid "This column title is already learned for this partner."
+msgstr "该列标题已为此业务伙伴学习过。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "This kind of field is not supported."
+msgstr "不支持此类字段。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/list_renderer_patch.js:0
+msgid "This list has no editable column for pasted cells."
+msgstr "此列表没有可接收粘贴内容的可编辑列。"
+
+#. module: cux_excel_paste
+#: model:ir.model.constraint,message:cux_excel_paste.constraint_cux_paste_alias_name_uniq
+msgid "This name is already remembered for this partner."
+msgstr "该名称已为此业务伙伴记住。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "This row needs attention: it is not added."
+msgstr "此行需要处理，不会被添加。"
+
+#. module: cux_excel_paste
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_alias__use_count
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_header__use_count
+#: model:ir.model.fields,field_description:cux_excel_paste.field_cux_paste_layout__use_count
+msgid "Times Used"
+msgstr "使用次数"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "To check (%s)"
+msgstr "待核对 (%s)"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "To create: %s"
+msgstr "将新建：%s"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Total"
+msgstr "合计"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+msgid "Try the failed rows again"
+msgstr "重试失败的行"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "Undecided (the rows are not added)"
+msgstr "未处理（这些行不会被添加）"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.xml:0
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Undo"
+msgstr "撤销"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_targets.js:0
+msgid "Unknown error"
+msgstr "未知错误"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "Unknown model %s."
+msgstr "未知模型 %s。"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.js:0
+msgid "Unmatched values: %s"
+msgstr "无法使用的值：%s"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_batch_dialog.xml:0
+msgid "What to do"
+msgstr "处理方式"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_alias_action
+msgid ""
+"When a pasted product, unit or tax name is matched by hand in the paste "
+"dialog, the choice is remembered here, per customer or vendor."
+msgstr "在粘贴对话框中为产品、单位或税的名称手工选择的记录会记在这里，并按客户或供应商区分。"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_layout_action
+msgid ""
+"When rows are pasted from Excel and confirmed, their column layout is "
+"remembered here, so the next paste with the same columns is mapped the same "
+"way."
+msgstr "从 Excel 粘贴并确认后，列对应会记在这里，下次粘贴相同的列时自动按同样方式对应。"
+
+#. module: cux_excel_paste
+#: model_terms:ir.actions.act_window,help:cux_excel_paste.cux_paste_header_action
+msgid ""
+"When the field of a pasted column is changed in the paste dialog, the title "
+"of the column is remembered here with the chosen field, and understood the "
+"same way in the next pastes."
+msgstr "在粘贴对话框中修改某一列对应的字段后，该列标题和所选字段会记在这里，以后粘贴时按同样方式理解。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "a date"
+msgstr "日期"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "a date and time"
+msgstr "日期时间"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "a number"
+msgstr "数字"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "a value"
+msgstr "有效值"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "an amount"
+msgstr "金额"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "custom"
+msgstr "自定义"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "guessed from the content"
+msgstr "根据内容推测"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "learned"
+msgstr "已学习"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "left empty"
+msgstr "已留空"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "now in column %s"
+msgstr "已用于第 %s 列"
+
+#. module: cux_excel_paste
+#. odoo-javascript
+#: code:addons/cux_excel_paste/static/src/js/paste_dialog.js:0
+msgid "pasted total %(total)s, difference %(difference)s"
+msgstr "表内合计 %(total)s，相差 %(difference)s"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "yes or no"
+msgstr "是或否"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "“%(text)s” is not a valid choice: %(choices)s."
+msgstr "“%(text)s”不是有效选项：%(choices)s。"
+
+#. module: cux_excel_paste
+#. odoo-python
+#: code:addons/cux_excel_paste/models/paste_engine.py:0
+msgid "“%s” is not a whole number."
+msgstr "“%s”不是整数。"

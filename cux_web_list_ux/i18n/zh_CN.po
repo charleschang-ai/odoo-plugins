@@ -1,0 +1,69 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cux_web_list_ux
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 04:00+0000\n"
+"PO-Revision-Date: 2026-11-25 04:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_web_list_ux
+#: model:ir.module.module,description:base.module_cux_web_list_ux
+msgid ""
+"\n"
+"List UX: Sticky Line Headers and Persistent Column Widths\n"
+"=========================================================\n"
+"\n"
+"Sticky line headers\n"
+"-------------------\n"
+"* The line lists embedded in form views (sales order lines, purchase order\n"
+"  lines, and every other one2many/many2many list) keep their column headers\n"
+"  visible while scrolling through the lines.\n"
+"* When a list grows beyond the available height, it scrolls inside the form\n"
+"  and the header row stays frozen at the top.\n"
+"\n"
+"Persistent column widths\n"
+"------------------------\n"
+"* When a column of a list is resized by dragging its border, the widths of\n"
+"  the list are remembered and restored the next time the list is displayed,\n"
+"  including after a page reload.\n"
+"* Widths are stored per list view (and per embedded list field) in the\n"
+"  browser, the same way Odoo remembers the optional columns of a list.\n"
+msgstr ""
+"\n"
+"列表体验：明细表头冻结与列宽记忆\n"
+"=========================================================\n"
+"\n"
+"明细表头冻结\n"
+"-------------------\n"
+"* 表单视图中内嵌的明细列表（销售订单行、采购订单行以及其他所有\n"
+"  one2many/many2many 列表）在上下滚动行时表头保持可见。\n"
+"* 当明细行超出可用高度时，列表在表单内部滚动，表头一直固定在顶部。\n"
+"\n"
+"列宽记忆\n"
+"------------------------\n"
+"* 拖动列边框调整列宽后，该列表的各列宽度会被记住，下次打开时自动\n"
+"  恢复，刷新页面后也保持不变。\n"
+"* 列宽按列表视图（以及内嵌列表字段）保存在浏览器中，与 Odoo 记住\n"
+"  列表可选列的方式相同。\n"
+
+#. module: cux_web_list_ux
+#: model:ir.module.module,summary:base.module_cux_web_list_ux
+msgid ""
+"Freeze the header of embedded line lists and keep manually resized column "
+"widths across page reloads."
+msgstr "冻结明细列表的表头，并在刷新页面后保持手动调整的列宽。"
+
+#. module: cux_web_list_ux
+#: model:ir.module.module,shortdesc:base.module_cux_web_list_ux
+msgid "List UX: Sticky Line Headers and Persistent Column Widths"
+msgstr "列表体验：明细表头冻结与列宽记忆"

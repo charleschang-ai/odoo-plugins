@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="mail.AttachmentList" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-AttachmentButtons')]/a" position="before">
+            <button t-if="this.canEditOnline(attachment)"
+                    class="o-cux-Attachment-editOnline btn btn-secondary"
+                    t-on-click.stop="() => this.onClickEditOnline(attachment)"
+                    title="Edit online">
+                <i class="oi" data-icon="edit" role="img" aria-label="Edit online"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

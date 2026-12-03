@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="mail.AttachmentList" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-AttachmentButtons')]/a" position="before">
+            <button t-if="this.canPreviewWord(attachment)"
+                    class="o-cux-Attachment-previewWord btn btn-secondary"
+                    t-on-click.stop="() => this.onClickPreviewWord(attachment)"
+                    title="Preview">
+                <i class="oi" data-icon="visibility" role="img" aria-label="Preview"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

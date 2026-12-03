@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cux.excel.paste</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='allow_import']" position="after">
+                <setting
+                    id="cux_excel_paste_setting"
+                    string="Paste from Excel"
+                    help="Copy rows in Excel and paste them into the lines of a document, or into the list views below to create records"
+                >
+                    <div class="content-group">
+                        <div class="mt8">
+                            <field name="cux_paste_list_model_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   placeholder="List views where pasting creates records..."/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

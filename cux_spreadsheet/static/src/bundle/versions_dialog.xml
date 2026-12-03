@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_spreadsheet.VersionsDialog">
+        <Dialog title.translate="Versions" size="'md'">
+            <div t-if="this.props.canEdit" class="o_cux_versions_save input-group mb-3">
+                <input type="text" class="form-control" placeholder="Name of the version, e.g. Sent to the customer"
+                       t-att-value="this.state.name"
+                       t-on-input="(ev) => this.state.name = ev.target.value"
+                       t-on-keydown="(ev) => this.onKeydown(ev)"/>
+                <button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.save()">Save Current Version</button>
+            </div>
+            <p class="text-muted small mb-2">
+                A version is also kept when somebody starts editing, every half hour of editing, and before a version is restored.
+            </p>
+            <div t-if="this.state.loading" class="text-muted">Loading...</div>
+            <div t-elif="!this.state.versions.length" class="text-muted">No version yet.</div>
+            <table t-else="" class="o_cux_versions_table table table-sm align-middle mb-0">
+                <thead>
+                    <tr><th>Date</th><th>Version</th><th>Saved by</th><th/></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="this.state.versions" t-as="version" t-key="version.id">
+                        <td class="text-nowrap" t-out="this.formatDate(version.date)"/>
+                        <td>
+                            <strong t-if="version.kind === 'manual'" t-out="version.name"/>
+                            <span t-else="" class="text-muted" t-out="version.name"/>
+                        </td>
+                        <td t-out="version.user"/>
+                        <td class="text-end text-nowrap">
+                            <button class="btn btn-link btn-sm o_cux_version_view" t-on-click="() => this.view(version)">View</button>
+                            <button t-if="this.props.canEdit" class="btn btn-link btn-sm o_cux_version_restore"
+                                    t-on-click="() => this.restore(version)">Restore</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

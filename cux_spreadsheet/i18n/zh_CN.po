@@ -1,0 +1,1077 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cux_spreadsheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:40+0000\n"
+"PO-Revision-Date: 2026-11-30 09:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_spreadsheet
+#: model:ir.module.module,description:base.module_cux_spreadsheet
+msgid ""
+"\n"
+"Online Spreadsheet\n"
+"==================\n"
+"\n"
+"Edit the Excel (.xlsx) attachments of any document in the browser, with the\n"
+"spreadsheet engine of Odoo Community (o-spreadsheet).\n"
+"\n"
+"* An .xlsx attachment in the chatter opens online: click its card or the\n"
+"  \"Edit online\" button. The first opening makes an online spreadsheet from the\n"
+"  file, the next ones open the same spreadsheet. The attachment itself is never\n"
+"  changed by the editing.\n"
+"* The spreadsheet belongs to the document of the attachment: whoever may read\n"
+"  the document may open it, whoever may modify the document may edit it. A\n"
+"  user who may only read the document gets a read-only preview of the file.\n"
+"* Several users edit the same spreadsheet at the same time: every change is\n"
+"  saved at once and shown to the others live (through the bus), with their\n"
+"  selections; the number of other editors shows next to the save status. A\n"
+"  user who may only read the document follows the changes without editing.\n"
+"  Changes made on the same cells at the same time are merged as in\n"
+"  o-spreadsheet (the second one is rebased on the first).\n"
+"* \"Insert in an Online Spreadsheet\" in the gear menu of the list and pivot\n"
+"  views adds the records (list) or the pivot table shown to a new sheet of a\n"
+"  spreadsheet, new or existing. The cells are ODOO.LIST / PIVOT formulas: the\n"
+"  values follow the records.\n"
+"* The \"Online Spreadsheets\" menu shows the spreadsheets as cards with a\n"
+"  picture of their content.\n"
+"* \"Download\" gives the spreadsheet as an .xlsx file. \"Save as New File\" adds\n"
+"  it to the document as a new attachment (name_v2.xlsx, name_v3.xlsx, ...),\n"
+"  with a message in the chatter. \"Replace Original File\" writes it in the\n"
+"  source attachment, after keeping a copy of the previous content on the\n"
+"  spreadsheet.\n"
+"* Opening a file lists what the online spreadsheet does not keep from it\n"
+"  (fonts, some alignments, borders and number formats, comments, print\n"
+"  settings, WPS cell pictures, ...), so nobody overwrites a carefully laid out\n"
+"  template without knowing.\n"
+"* The xlsx files are corrected before the conversion, where o-spreadsheet\n"
+"  would change the data: text that looks like a number (\"0012\", ID numbers,\n"
+"  \"5%\") stays text, formulas filled down keep their string literals, inline\n"
+"  strings and files written by other programs (absolute paths, drawings\n"
+"  without prefix) open with their text and pictures, the default style of WPS\n"
+"  files (font size, vertical centering) is kept. On export, the invalid empty\n"
+"  error style of data validations is removed.\n"
+"* Pictures embedded in cells by WPS (=DISPIMG) are shown as pictures placed\n"
+"  on their cells, fitted to them, and kept in the exported files. Chinese text\n"
+"  in number formats and in the formats of TEXT() (\"yyyy年m月d日\", \"¥#,##0.00\")\n"
+"  is understood.\n"
+"* Versions: one is kept when somebody starts editing, every half hour of\n"
+"  editing and before a restore. \"Versions\" in the editor saves a named\n"
+"  version, shows an older one read-only and puts it back (the current\n"
+"  content is kept as a version first).\n"
+"* \"New online spreadsheet\" in the chatter top bar creates a blank spreadsheet\n"
+"  on the document, announced by a message with a link to it. The name of a\n"
+"  spreadsheet is edited in the editor.\n"
+"* \"Online Spreadsheets\" lists the spreadsheets one may open. New blank\n"
+"  spreadsheets are created there, and \"Import Excel\" makes a spreadsheet of an\n"
+"  .xlsx file of the computer (the file is kept as its source file).\n"
+"* \"Back\", at the left of the editor's top bar, returns to the page the\n"
+"  spreadsheet was opened from.\n"
+msgstr "\n在线表格\n========\n\n在浏览器里直接编辑任意单据的 Excel（.xlsx）附件，使用 Odoo 社区版自带的表格引擎（o-spreadsheet）。\n\n* 聊天栏里的 .xlsx 附件可以在线打开：点附件卡片或“在线编辑”按钮。第一次打开时根据文件生成一个在线表格，\n  以后打开的都是同一个表格。编辑不会改动附件本身。\n* 表格属于附件所在的单据：能查看单据的人可以打开，能修改单据的人可以编辑。只能查看单据的用户看到的是文件的只读预览。\n* 多人可以同时编辑同一张表格：每次修改都立即保存，并通过消息总线实时显示给其他人（包括他们选中的位置），\n  保存状态旁边会显示还有几个人在编辑。只能查看单据的用户可以实时看到修改，但不能编辑。\n  同时修改同一处时按 o-spreadsheet 的方式合并（后到的修改基于先到的修改重新计算）。\n* 列表视图和透视表视图的齿轮菜单里有“插入到在线表格”：把当前列表的记录或透视表加到一张表格（新建或已有）的新工作表里。\n  单元格是 ODOO.LIST / PIVOT 公式，数值会跟着记录变化。\n* “在线表格”菜单以卡片显示表格，并带有内容缩略图。\n* “下载”得到 .xlsx 文件。“另存为新附件”把表格作为新附件加到单据上（名称_v2.xlsx、名称_v3.xlsx……），\n  并在聊天栏留言。“替换原文件”把内容写回原附件，写回前先在表格里备份原来的文件。\n* 打开文件时会列出在线表格保留不了的内容（字体、部分对齐方式、边框和数字格式、批注、打印设置、WPS 嵌入单元格图片等），\n  避免有人在不知情的情况下覆盖排版讲究的模板。\n* 转换前会先修正 xlsx 文件中 o-spreadsheet 会改坏数据的地方：看起来像数字的文本（\"0012\"、身份证号、\"5%\"）保持为文本，\n  下拉填充的公式里的字符串不被改动，内联字符串和其他程序生成的文件（绝对路径、无前缀的图片）能正常显示文字和图片，\n  WPS 文件的默认样式（字号、垂直居中）得以保留。导出时去掉数据验证中无效的空错误样式。\n* WPS“嵌入单元格”的图片（=DISPIMG）会转为放在对应单元格上、按单元格大小缩放的图片，导出的文件里也会保留。\n  数字格式和 TEXT() 格式里的中文（\"yyyy年m月d日\"、\"¥#,##0.00\"）能正常识别。\n* 历史版本：有人开始编辑时、连续编辑每半小时、恢复版本之前都会自动保存一个版本。编辑页的“历史版本”可以保存带名称的版本、\n  只读查看旧版本、恢复旧版本（恢复前当前内容会先另存为一个版本）。\n* 聊天栏顶部的“新建在线表格”在单据上新建一个空白表格，并留言附上链接。表格名称可以在编辑页直接修改。\n* “在线表格”菜单列出可以打开的表格。可以在那里新建空白表格，也可以点“导入 Excel”把电脑上的 .xlsx 文件做成在线表格（文件会作为表格的原文件保留）。\n* 编辑页顶部最左边的“返回”按钮回到打开表格之前的页面。\n"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "%(file)s was added to %(document)s."
+msgstr "已将 %(file)s 添加到 %(document)s。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "%(file)s was replaced."
+msgstr "%(file)s 已替换。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid ""
+"%(file)s will be replaced by the content of this spreadsheet. A copy of the "
+"current file is kept on the spreadsheet. Formats the spreadsheet does not "
+"keep are lost in the new file."
+msgstr "%(file)s 将被这个表格的内容替换。当前文件会先备份在在线表格中。在线表格不支持的格式在新文件里会丢失。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet_version.py:0
+msgid "%(name)s, version of %(version)s"
+msgstr "%(name)s 的历史版本：%(version)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid ""
+"%(user)s put back an older version of this spreadsheet: it was reloaded."
+msgstr "%(user)s 恢复了这个表格的历史版本，已重新加载。"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_kanban
+msgid ""
+"<i invisible=\"thumbnail\" class=\"oi oi-3x text-300\" data-"
+"icon=\"table_chart\" title=\"Spreadsheet\"/>"
+msgstr "<i invisible=\"thumbnail\" class=\"oi oi-3x text-300\" data-icon=\"table_chart\" title=\"表格\"/>"
+
+#. module: cux_spreadsheet
+#: model:ir.model.constraint,message:cux_spreadsheet.constraint_cux_spreadsheet_revision_unique_revision
+msgid "A change can only be kept once."
+msgstr "同一个修改只能保存一次。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "A spreadsheet cannot be created here."
+msgstr "这里不能新建表格。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid ""
+"A version is also kept when somebody starts editing, every half hour of "
+"editing, and before a version is restored."
+msgstr "每次有人开始编辑时、连续编辑每半小时、以及恢复版本之前，都会自动保存一个版本。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__active
+msgid "Active"
+msgstr "有效"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Also editing: %(names)s"
+msgstr "同时在编辑：%(names)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Anonymous"
+msgstr "匿名"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_search
+msgid "Archived"
+msgstr "已归档"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields.selection,name:cux_spreadsheet.selection__cux_spreadsheet_version__kind__auto
+msgid "Automatic"
+msgstr "自动保存"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Back"
+msgstr "返回"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Back to %(page)s"
+msgstr "返回 %(page)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Back to the online spreadsheets"
+msgstr "返回在线表格列表"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields.selection,name:cux_spreadsheet.selection__cux_spreadsheet_version__kind__session
+msgid "Before editing"
+msgstr "编辑前"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields.selection,name:cux_spreadsheet.selection__cux_spreadsheet_version__kind__restore
+msgid "Before restoring"
+msgstr "恢复前"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Cells with several formats in their text keep the text only."
+msgstr "单元格内混合多种格式的文字只保留文字，格式会丢失。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__checksum
+msgid "Checksum"
+msgstr "校验值"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.actions.act_window,help:cux_spreadsheet.cux_spreadsheet_action_list
+msgid ""
+"Click \"Edit online\" on an .xlsx attachment of a document (quotation, order, ...):\n"
+"                the spreadsheet made from it is listed here, and the file itself is kept unchanged."
+msgstr "在单据（报价单、订单等）的 .xlsx 附件上点“在线编辑”，生成的在线表格会列在这里，原文件保持不变。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Comments are not kept."
+msgstr "批注不会保留。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,help:cux_spreadsheet.field_cux_spreadsheet__backup_attachment_ids
+msgid "Copies of the source file kept before an export replaced it."
+msgstr "导出替换原文件之前保留的原文件副本。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__create_uid
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__create_uid
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_search
+msgid "Created by Me"
+msgstr "我创建的"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__create_date
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__create_date
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Created the online spreadsheet %s."
+msgstr "新建了在线表格 %s。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__current_revision_uuid
+msgid "Current Revision Uuid"
+msgstr "当前修订 ID"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__data
+msgid "Data"
+msgstr "数据"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Date"
+msgstr "日期"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__display_name
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__display_name
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__display_name
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_ir_websocket__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid ""
+"Distributed, justified, fill and centered-across-selection alignments become"
+" left or center alignments."
+msgstr "分散对齐、两端对齐、填充、跨列居中会变成左对齐或居中。"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_list
+msgid "Document"
+msgstr "关联单据"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid ""
+"Double, dash-dot and hair borders become thin lines, diagonal borders are "
+"lost."
+msgstr "双线、点划线、细虚线边框会变成细实线，斜线边框会丢失。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Download (.xlsx)"
+msgstr "下载（.xlsx）"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/attachment_list_patch.js:0
+#: code:addons/cux_spreadsheet/static/src/assets/attachment_list_patch.xml:0
+msgid "Edit online"
+msgstr "在线编辑"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "Every text is shown in Arial (the file uses: %(fonts)s)."
+msgstr "所有文字都会显示为 Arial 字体（原文件使用的字体：%(fonts)s）。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Export"
+msgstr "导出"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__export_count
+msgid "Export Count"
+msgstr "导出次数"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Exported from the online spreadsheet %(name)s."
+msgstr "从在线表格 %(name)s 导出。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Filters outside of tables are not kept."
+msgstr "不在“表格”里的自动筛选不会保留。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Got It"
+msgstr "知道了"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__id
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__id
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__id
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_ir_websocket__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,help:cux_spreadsheet.field_cux_spreadsheet__current_revision_uuid
+msgid ""
+"Id of the last accepted change (or snapshot) of the collaborative session."
+msgstr "协同编辑中最后一个被接受的修改（或快照）的 ID。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/spreadsheet_views.xml:0
+msgid "Import Excel"
+msgstr "导入 Excel"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+msgid "Insert in an Online Spreadsheet"
+msgstr "插入到在线表格"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__kind
+msgid "Kind"
+msgstr "类型"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_list
+msgid "Last Edited"
+msgstr "最后编辑时间"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_list
+msgid "Last Editor"
+msgstr "最后编辑人"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__write_uid
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__write_uid
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__write_date
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__write_date
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_search
+msgid "Linked to a Document"
+msgstr "有关联单据"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Links to other workbooks keep their last values only."
+msgstr "引用其他工作簿的公式只保留最后一次的值。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "Loading..."
+msgstr "加载中…"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/spreadsheet_views.xml:0
+msgid "Make an online spreadsheet of an Excel file (.xlsx)"
+msgstr "把 Excel 文件（.xlsx）做成在线表格"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__message
+msgid "Message"
+msgstr "消息"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__name
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__name
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Name"
+msgstr "名称"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+msgid "Name of the new spreadsheet"
+msgstr "新表格名称"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Name of the spreadsheet"
+msgstr "表格名称"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "Name of the version, e.g. Sent to the customer"
+msgstr "版本名称，例如：发给客户的版本"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+msgid "New Spreadsheet"
+msgstr "新建表格"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/chatter_patch.xml:0
+msgid "New online spreadsheet"
+msgstr "新建在线表格"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/controllers/main.py:0
+msgid "No file was sent."
+msgstr "没有收到文件。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+msgid "No spreadsheet yet."
+msgstr "还没有在线表格。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "No version yet."
+msgstr "还没有历史版本。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__import_notes_text
+msgid "Not kept from the file"
+msgstr "原文件中未能保留的内容"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__import_notes
+msgid "Not kept from the file (codes)"
+msgstr "未能保留的内容（代码）"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/insert_odoo_data.js:0
+msgid "Odoo data"
+msgstr "Odoo 数据"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/spreadsheet_action_loader.js:0
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+#: model:ir.model,name:cux_spreadsheet.model_cux_spreadsheet
+#: model:ir.module.module,shortdesc:base.module_cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Online Spreadsheet"
+msgstr "在线表格"
+
+#. module: cux_spreadsheet
+#: model:ir.model,name:cux_spreadsheet.model_cux_spreadsheet_revision
+msgid "Online Spreadsheet Change"
+msgstr "在线表格修改记录"
+
+#. module: cux_spreadsheet
+#: model:ir.model,name:cux_spreadsheet.model_cux_spreadsheet_version
+msgid "Online Spreadsheet Version"
+msgstr "在线表格版本"
+
+#. module: cux_spreadsheet
+#: model:ir.actions.act_window,name:cux_spreadsheet.cux_spreadsheet_action_list
+#: model:ir.ui.menu,name:cux_spreadsheet.cux_spreadsheet_menu_root
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_list
+msgid "Online Spreadsheets"
+msgstr "在线表格"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"Only Excel files (.xlsx) can be imported. Old .xls files must be saved as "
+".xlsx first."
+msgstr "只能导入 Excel 文件（.xlsx）。旧的 .xls 文件请先另存为 .xlsx。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Only Excel files (.xlsx) can be opened online."
+msgstr "只有 Excel 文件（.xlsx）可以在线打开。"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_list
+msgid "Open"
+msgstr "打开"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Open Spreadsheet"
+msgstr "打开表格"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.actions.act_window,help:cux_spreadsheet.cux_spreadsheet_action_list
+msgid "Open an Excel file online"
+msgstr "在线打开 Excel 文件"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Open the Current Spreadsheet"
+msgstr "打开当前表格"
+
+#. module: cux_spreadsheet
+#: model:ir.module.module,summary:base.module_cux_spreadsheet
+msgid ""
+"Open the Excel attachments of any document online: edit them in a "
+"spreadsheet, save them back as a new file, the original file is kept."
+msgstr "在线打开任意单据的 Excel 附件：在表格中编辑，另存为新附件，原文件保持不变。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Opened from an Excel file: some of its content is not kept."
+msgstr "从 Excel 文件打开：部分内容没有保留。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.xml:0
+msgid "Or add the data as a new sheet of an existing spreadsheet:"
+msgstr "或者把数据作为新工作表加到已有表格里："
+
+#. module: cux_spreadsheet
+#: model_terms:ir.actions.act_window,help:cux_spreadsheet.cux_spreadsheet_action_list
+msgid ""
+"Or click \"Import Excel\" to make a spreadsheet of a file of your computer."
+msgstr "也可以点“导入 Excel”，把电脑上的文件做成在线表格。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__parent_uuid
+msgid "Parent Uuid"
+msgstr "上一个修订 ID"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "Pattern and gradient fills become plain colors or are lost."
+msgstr "图案填充和渐变填充会变成纯色或丢失。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"Pictures embedded in cells by WPS are shown as pictures placed on their "
+"cells, fitted to them: they are not inside the cells anymore, in the "
+"exported file either."
+msgstr "WPS“嵌入单元格”的图片已转为放在对应单元格上、按单元格大小缩放的图片：它们不再嵌入单元格，导出的文件里也是如此。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Preview only: you may not edit the document of this file."
+msgstr "仅预览：您没有修改这个单据的权限。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"Print settings (print area, titles, orientation, fit to page, header and "
+"footer) are not kept."
+msgstr "打印设置（打印区域、打印标题、纸张方向、缩放到一页、页眉页脚）不会保留。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"Protected sheets are locked: to edit one, unlock it from the menu of its "
+"sheet tab (the password of the file is not asked)."
+msgstr "受保护的工作表会被锁定：要编辑时，在工作表标签的菜单里解除锁定即可（不需要原文件的密码）。"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid ""
+"Put this version back in the spreadsheet? The current content is kept as a "
+"version first."
+msgstr "把表格恢复成这个版本吗？当前内容会先另存为一个版本。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Read-only"
+msgstr "只读"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__res_name
+msgid "Related Document"
+msgstr "关联单据"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__res_id
+msgid "Related Document ID"
+msgstr "关联单据 ID"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__res_model
+msgid "Related Document Model"
+msgstr "关联单据模型"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Replace"
+msgstr "替换"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Replace Original File"
+msgstr "替换原文件"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Replace the original file"
+msgstr "替换原文件"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Replaced Files"
+msgstr "被替换的原文件"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__backup_attachment_ids
+msgid "Replaced files"
+msgstr "被替换的原文件"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__res_access_read
+msgid "Res Access Read"
+msgstr "可读"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__res_access_write
+msgid "Res Access Write"
+msgstr "可写"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Restore"
+msgstr "恢复"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Restore This Version"
+msgstr "恢复这个版本"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Restore this version"
+msgstr "恢复这个版本"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__revision_ids
+msgid "Revision"
+msgstr "修订"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__revision_uuid
+msgid "Revision Uuid"
+msgstr "修订 ID"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "Save Current Version"
+msgstr "保存当前版本"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "Save as New File on"
+msgstr "另存为新附件到"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Save the document first."
+msgstr "请先保存单据。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Saved"
+msgstr "已保存"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__user_id
+msgid "Saved by"
+msgstr "保存人"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields.selection,name:cux_spreadsheet.selection__cux_spreadsheet_version__kind__manual
+msgid "Saved by hand"
+msgstr "手动保存"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet_version.py:0
+msgid "Saved version"
+msgstr "手动保存的版本"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Saving..."
+msgstr "保存中…"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Shapes and text boxes are not kept."
+msgstr "形状和文本框不会保留。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__size
+msgid "Size (KB)"
+msgstr "大小（KB）"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"Some WPS cell pictures could not be converted (picture missing, or DISPIMG "
+"inside a longer formula): their cells show #NAME?."
+msgstr "部分 WPS 单元格图片无法转换（图片缺失，或 DISPIMG 写在更长的公式里），这些单元格会显示 #NAME?。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "Some parts of the file could not be read and were skipped."
+msgstr "文件中有部分内容无法读取，已跳过。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__source_attachment_id
+msgid "Source File"
+msgstr "原文件"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Sparklines are not kept."
+msgstr "迷你图不会保留。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_revision__spreadsheet_id
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet_version__spreadsheet_id
+msgid "Spreadsheet"
+msgstr "表格"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__spreadsheet_data
+msgid "Spreadsheet Data"
+msgstr "表格数据"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__spreadsheet_file_name
+msgid "Spreadsheet File Name"
+msgstr "表格文件名"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__spreadsheet_binary_data
+msgid "Spreadsheet file"
+msgstr "表格文件"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Spreadsheet of %s"
+msgstr "%s 的表格"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "The WPS function NUMBERSTRING is not computed."
+msgstr "WPS 函数 NUMBERSTRING 无法计算。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/insert_odoo_data.js:0
+msgid "The data could not be inserted in the spreadsheet."
+msgstr "数据没能插入表格。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/insert_odoo_data.js:0
+msgid "The data was inserted in the sheet %(sheet)s."
+msgstr "数据已插入工作表 %(sheet)s。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"The file %(file)s was replaced by the content of the online spreadsheet (a "
+"copy of the previous file is kept on the spreadsheet)."
+msgstr "文件 %(file)s 已被在线表格的内容替换（替换前的文件已备份在在线表格中）。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/spreadsheet_views.js:0
+msgid "The file could not be imported."
+msgstr "文件导入失败。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "The file is damaged and cannot be opened online."
+msgstr "文件已损坏，无法在线打开。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"The file is not a valid Excel file (.xlsx). Old .xls files must be saved as "
+".xlsx first."
+msgstr "该文件不是有效的 Excel 文件（.xlsx）。旧的 .xls 文件请先另存为 .xlsx。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "The file is too big to be opened online."
+msgstr "文件太大，无法在线打开。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "The original file is left unchanged."
+msgstr "原文件保持不变。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid ""
+"The spreadsheet was out of sync with the other editors: it was reloaded."
+msgstr "表格与其他编辑者不同步，已重新加载。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid ""
+"The spreadsheet will be put back as it was in this version. Its current "
+"content is kept as a version first, so nothing is lost. Everybody editing it"
+" now gets the restored version."
+msgstr "表格将恢复成这个版本的样子。当前内容会先另存为一个版本，不会丢失。正在编辑的其他人也会看到恢复后的内容。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "The version was restored."
+msgstr "已恢复到这个版本。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,help:cux_spreadsheet.field_cux_spreadsheet__source_attachment_id
+msgid ""
+"The xlsx attachment the spreadsheet was made from. It is never changed, "
+"unless an export replaces it (a copy of it is kept first)."
+msgstr "在线表格所来自的 xlsx 附件。编辑不会改动它，只有选择“替换原文件”时才会改写（改写前会先备份一份）。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "These conditional formats are not kept: %(types)s"
+msgstr "以下条件格式不会保留：%(types)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "These data validation rules are not kept: %(types)s"
+msgstr "以下数据验证规则不会保留：%(types)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/import_notes.js:0
+msgid "These number formats are shown as General: %(formats)s"
+msgstr "以下数字格式会显示为“常规”：%(formats)s"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "This file does not exist anymore."
+msgstr "该文件已不存在。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/assets/insert_menu.js:0
+msgid "This list has no column to insert."
+msgstr "这个列表没有可以插入的列。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet_version.py:0
+msgid ""
+"This spreadsheet has changes that are not merged yet: open it and restore "
+"the version from its \"Versions\" button."
+msgstr "这个表格还有没合并的修改，请打开表格，在“历史版本”里恢复。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "This spreadsheet is not linked to a document: download it instead."
+msgstr "这个表格没有关联单据，请改用“下载”。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid ""
+"This spreadsheet was not made from a file: there is no file to replace."
+msgstr "这个表格不是从文件打开的，没有可替换的原文件。"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__thumbnail
+msgid "Thumbnail"
+msgstr "缩略图"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Unknown spreadsheet message."
+msgstr "无法识别的表格消息。"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet.py:0
+msgid "Untitled spreadsheet"
+msgstr "未命名表格"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+msgid "Version"
+msgstr "版本"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__version_count
+msgid "Version Count"
+msgstr "版本数"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Version saved: %(name)s"
+msgstr "已保存版本：%(name)s"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+#: model:ir.model.fields,field_description:cux_spreadsheet.field_cux_spreadsheet__version_ids
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "Versions"
+msgstr "历史版本"
+
+#. module: cux_spreadsheet
+#. odoo-python
+#: code:addons/cux_spreadsheet/models/cux_spreadsheet_version.py:0
+msgid "Versions of %s"
+msgstr "%s 的历史版本"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/versions_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_version_view_list
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "View"
+msgstr "查看"
+
+#. module: cux_spreadsheet
+#: model:ir.model.fields,help:cux_spreadsheet.field_cux_spreadsheet__import_notes
+msgid ""
+"What the online spreadsheet could not keep from the xlsx file it was made "
+"from."
+msgstr "在线表格没能从原 xlsx 文件中保留下来的内容。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid "You are looking at an older version: it can't be changed."
+msgstr "您正在查看历史版本，不能修改。"
+
+#. module: cux_spreadsheet
+#. odoo-javascript
+#: code:addons/cux_spreadsheet/static/src/bundle/spreadsheet_action.xml:0
+msgid ""
+"You may not modify this document: you see the spreadsheet live, without "
+"editing it."
+msgstr "您没有修改这个单据的权限：可以实时查看表格，但不能编辑。"
+
+#. module: cux_spreadsheet
+#: model_terms:ir.ui.view,arch_db:cux_spreadsheet.cux_spreadsheet_view_form
+msgid "e.g. Price list 2027"
+msgstr "例如：2027 年价格表"
+
+#. module: cux_spreadsheet
+#: model:ir.model,name:cux_spreadsheet.model_ir_websocket
+msgid "websocket message handling"
+msgstr "websocket 消息处理"

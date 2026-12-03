@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cux_paste_layout_view_list" model="ir.ui.view">
+        <field name="name">cux.paste.layout.list</field>
+        <field name="model">cux.paste.layout</field>
+        <field name="arch" type="xml">
+            <list string="Remembered Column Layouts" create="0">
+                <field name="res_model"/>
+                <field name="context_key"/>
+                <field name="partner_id"/>
+                <field name="has_header"/>
+                <field name="header_preview"/>
+                <field name="mapping_display"/>
+                <field name="use_count"/>
+                <field name="last_used"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_paste_layout_view_search" model="ir.ui.view">
+        <field name="name">cux.paste.layout.search</field>
+        <field name="model">cux.paste.layout</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_model"/>
+                <field name="partner_id"/>
+                <field name="header_preview"/>
+                <group>
+                    <filter name="group_res_model" string="Model" context="{'group_by': 'res_model'}"/>
+                    <filter name="group_partner" string="Customer / Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cux_paste_layout_action" model="ir.actions.act_window">
+        <field name="name">Remembered Column Layouts</field>
+        <field name="res_model">cux.paste.layout</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No column layout remembered yet</p>
+            <p>When rows are pasted from Excel and confirmed, their column layout is remembered here, so the next paste with the same columns is mapped the same way.</p>
+        </field>
+    </record>
+
+    <record id="cux_paste_alias_view_list" model="ir.ui.view">
+        <field name="name">cux.paste.alias.list</field>
+        <field name="model">cux.paste.alias</field>
+        <field name="arch" type="xml">
+            <list string="Learned Names" create="0" editable="bottom">
+                <field name="name"/>
+                <field name="res_model" readonly="1"/>
+                <field name="record_display"/>
+                <field name="partner_id"/>
+                <field name="use_count" readonly="1"/>
+                <field name="last_used" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_paste_alias_view_search" model="ir.ui.view">
+        <field name="name">cux.paste.alias.search</field>
+        <field name="model">cux.paste.alias</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="partner_id"/>
+                <group>
+                    <filter name="group_res_model" string="Model" context="{'group_by': 'res_model'}"/>
+                    <filter name="group_partner" string="Customer / Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cux_paste_alias_action" model="ir.actions.act_window">
+        <field name="name">Learned Names</field>
+        <field name="res_model">cux.paste.alias</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No name learned yet</p>
+            <p>When a pasted product, unit or tax name is matched by hand in the paste dialog, the choice is remembered here, per customer or vendor.</p>
+        </field>
+    </record>
+
+    <record id="cux_paste_header_view_list" model="ir.ui.view">
+        <field name="name">cux.paste.header.list</field>
+        <field name="model">cux.paste.header</field>
+        <field name="arch" type="xml">
+            <list string="Learned Column Titles" create="0" editable="bottom">
+                <field name="header"/>
+                <field name="res_model" readonly="1"/>
+                <field name="field_name"/>
+                <field name="field_label"/>
+                <field name="partner_id"/>
+                <field name="use_count" readonly="1"/>
+                <field name="last_used" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_paste_header_view_search" model="ir.ui.view">
+        <field name="name">cux.paste.header.search</field>
+        <field name="model">cux.paste.header</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="header"/>
+                <field name="res_model"/>
+                <field name="field_name"/>
+                <field name="partner_id"/>
+                <group>
+                    <filter name="group_res_model" string="Model" context="{'group_by': 'res_model'}"/>
+                    <filter name="group_partner" string="Customer / Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cux_paste_header_action" model="ir.actions.act_window">
+        <field name="name">Learned Column Titles</field>
+        <field name="res_model">cux.paste.header</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No column title learned yet</p>
+            <p>When the field of a pasted column is changed in the paste dialog, the title of the column is remembered here with the chosen field, and understood the same way in the next pastes.</p>
+        </field>
+    </record>
+
+    <menuitem id="cux_paste_menu" name="Paste from Excel" parent="base.menu_custom" sequence="95"/>
+    <menuitem id="cux_paste_header_menu" action="cux_paste_header_action" parent="cux_paste_menu" sequence="15"/>
+    <menuitem id="cux_paste_layout_menu" action="cux_paste_layout_action" parent="cux_paste_menu" sequence="10"/>
+    <menuitem id="cux_paste_alias_menu" action="cux_paste_alias_action" parent="cux_paste_menu" sequence="20"/>
+
+</odoo>

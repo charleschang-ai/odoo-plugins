@@ -1,0 +1,119 @@
+// ------------------------------------------------------------------
+// Side chatter wrapper: draggable width + collapse/expand toggle.
+// The wrapper root carries the native o-mail-ChatterContainer /
+// o-mail-Form-chatter / o-aside classes (set through the ResizablePanel
+// class prop) so the native layout rules keep working; the rules below
+// only neutralize the native fixed 530px width / flex-grow behavior and
+// style our additions.
+// ------------------------------------------------------------------
+
+.asta_chatter_aside {
+    // mail sets flex-grow: 1 on the aside chatter; the ResizablePanel
+    // inline width must be the only width source.
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    min-height: 0;
+    // mail's native rule gives the aside chatter `margin: 0 auto`; with a
+    // fixed width (no flex-grow) those auto margins swallow the free space
+    // and leave a gap between the sheet and the chatter. Remove them.
+    margin: 0 !important;
+    border-inline-start: 1px solid rgba(0, 0, 0, 0.08);
+
+    // Drag handle (left edge of the panel, handleSide="start").
+    .o_resizable_panel_handle {
+        width: 8px;
+        z-index: 20;
+
+        &:hover,
+        &:active {
+            background-image: linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.05),
+                rgba(0, 0, 0, 0.14) 50%,
+                rgba(0, 0, 0, 0.05)
+            );
+            border-inline-start: 1px solid rgba(0, 0, 0, 0.18);
+        }
+    }
+
+    // Collapsed: slim vertical strip, only the expand button is visible.
+    &.asta_collapsed {
+        width: 26px !important;
+        min-width: 26px !important;
+        padding: 0 !important;
+
+        .o_resizable_panel_handle {
+            display: none;
+        }
+    }
+
+    .asta_chatter_expand_btn {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 2px 5px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 4px;
+        background-color: #ffffff;
+        cursor: pointer;
+        z-index: 20;
+        line-height: 1;
+
+        &:hover {
+            background-color: #f0f2f5;
+        }
+    }
+}
+
+// With our aside chatter, let the sheet fill all the space up to the
+// chatter: the native sheet is capped at 1400px and aligned left with
+// `margin-right: auto`, which leaves a blank strip between the sheet and
+// the chatter on wide screens.
+.o_form_renderer:has(> .asta_chatter_aside) .o_form_sheet_bg {
+    margin-right: 0;
+    max-width: none;
+}
+
+// Top toggle bar of the wrapper.
+.asta_chatter_topbar {
+    flex-shrink: 0;
+    height: 28px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    .asta_chatter_toggle {
+        padding: 0 8px;
+        color: inherit;
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+    }
+}
+
+// Body + inner hook fill the remaining height of the panel.
+.asta_chatter_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.asta_chatter_inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+@media print {
+    .asta_chatter_aside.asta_collapsed {
+        width: 100% !important;
+        min-width: 100% !important;
+
+        .asta_chatter_body {
+            display: flex !important;
+        }
+    }
+}

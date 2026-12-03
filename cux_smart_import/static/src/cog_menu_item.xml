@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_smart_import.SmartImportMenuItem">
+        <DropdownItem class="'o_cux_smart_import_menu'" onSelected.bind="this.onSelected">
+            <i class="oi oi-fw me-1" data-icon="upload"/>Smart Import
+        </DropdownItem>
+    </t>
+
+</templates>

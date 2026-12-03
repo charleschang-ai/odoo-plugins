@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="cux_smart_import.SmartImportDialog" t-inherit-mode="extension">
+        <xpath expr="//select[@id='o_cux_si_mode']" position="inside">
+            <option t-if="this.state.target.key_fields.length" value="update"
+                    t-att-selected="this.state.mode === 'update'">Update the existing records only, create nothing</option>
+        </xpath>
+        <xpath expr="//select[@id='o_cux_si_key']/.." position="attributes">
+            <attribute name="t-if">this.state.mode !== 'create'</attribute>
+        </xpath>
+        <xpath expr="//select[@id='o_cux_si_key']/following-sibling::div[hasclass('form-text')]" position="attributes">
+            <attribute name="t-if">this.state.mode === 'upsert'</attribute>
+        </xpath>
+        <xpath expr="//select[@id='o_cux_si_key']/following-sibling::div[hasclass('form-text')]" position="after">
+            <div t-if="this.state.mode === 'update'" class="form-text">The columns of the key must be chosen. Rows that match no existing record are listed and not imported.</div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_cux_si_body')]" position="before">
+            <div t-if="this.missingKeyLabel" class="alert alert-warning py-1 mb-2 o_cux_si_missing_key" role="alert"
+                 t-out="this.missingKeyLabel"/>
+        </xpath>
+    </t>
+
+</templates>

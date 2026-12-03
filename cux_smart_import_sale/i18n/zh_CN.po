@@ -1,0 +1,65 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* cux_smart_import_sale
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 07:18+0000\n"
+"PO-Revision-Date: 2026-11-27 07:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_smart_import_sale
+#: model:ir.module.module,description:base.module_cux_smart_import_sale
+msgid ""
+"\n"
+"Smart Import: Sales Orders\n"
+"==========================\n"
+"\n"
+"\"Smart Import\" in the gear menu of the quotations and sales orders: choose\n"
+"the purchase order a customer sent, in its own layout (Excel, CSV, Word or a\n"
+"PDF printed from a program).\n"
+"\n"
+"* The customer, the customer's order number and the delivery date are read\n"
+"  above the table (\"客户：\", \"PO Number:\", \"交货日期：\", ...); the customer is\n"
+"  found by name, and the choice made by hand is remembered.\n"
+"* The lines are matched like \"Paste from Excel\": products by code, barcode or\n"
+"  name (names learned per customer), quantities, units (\"个\", \"pcs\", \"米\"...),\n"
+"  prices and discounts. Prices, taxes and descriptions are computed as when\n"
+"  typing the lines by hand; the prices of the file are kept.\n"
+"* The total of the file is compared with the total of the new order.\n"
+"* The file and its notes are kept in the chatter of the order. The order is a\n"
+"  draft quotation: nothing is confirmed.\n"
+msgstr "\n智能导入：销售订单\n==================\n\n在报价单和销售订单列表的齿轮菜单中点“智能导入”：直接选择客户发来的采购订单，不论其格式（Excel、CSV、Word 或由软件导出的 PDF）。\n\n* 从表格上方读取客户、客户订单号和交货日期（“客户：”“PO Number:”“交货日期：”等）；客户按名称查找，手工选择过的会被记住。\n* 明细行的匹配与“从 Excel 粘贴”相同：产品按编码、条码或名称匹配（按客户记住叫法），以及数量、单位（“个”“pcs”“米”等）、单价和折扣。价格、税和描述的计算与手工录入一致，文件中的单价保持不变。\n* 文件合计与新订单的合计进行核对。\n* 原文件和备注保存在订单的沟通记录中。订单为草稿报价单：不会自动确认。\n"
+
+#. module: cux_smart_import_sale
+#: model:ir.model.fields,field_description:cux_smart_import_sale.field_cux_smart_import_engine__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_smart_import_sale
+#: model:ir.model.fields,field_description:cux_smart_import_sale.field_cux_smart_import_engine__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_smart_import_sale
+#: model:ir.model,name:cux_smart_import_sale.model_cux_smart_import_engine
+msgid "Smart Import Engine"
+msgstr "智能导入引擎"
+
+#. module: cux_smart_import_sale
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import_sale
+msgid "Smart Import: Sales Orders"
+msgstr "智能导入：销售订单"
+
+#. module: cux_smart_import_sale
+#: model:ir.module.module,summary:base.module_cux_smart_import_sale
+msgid ""
+"Turn a customer's purchase order (Excel, Word or PDF) into a draft sales "
+"order."
+msgstr "把客户的采购订单（Excel、Word 或 PDF）转成草稿销售订单。"

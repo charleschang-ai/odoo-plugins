@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * cux_smart_import_product_update
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 08:28+0000\n"
+"PO-Revision-Date: 2026-11-29 08:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_smart_import_product_update
+#: model:ir.module.module,description:base.module_cux_smart_import_product_update
+msgid ""
+"\n"
+"Smart Import: Product Updates\n"
+"=============================\n"
+"\n"
+"Update the products from a customer's or a vendor's file with \"Smart Import\"\n"
+"(gear menu of the product lists), whatever its columns:\n"
+"\n"
+"* \"Internal Reference + Name\": a row updates the product that has both its\n"
+"  internal reference and its name. Names are compared without spaces, case\n"
+"  and full-width / half-width differences (\"（计价单位：台）\" is\n"
+"  \"(计价单位: 台)\"). The internal reference and the name of the product are\n"
+"  kept as they are.\n"
+"* A row whose internal reference is the one of a product with another name,\n"
+"  or whose name is the one of a product with another internal reference, is\n"
+"  not imported: it is listed with the product it conflicts with. No product\n"
+"  is created twice.\n"
+"* \"Update the existing records only\": the rows that match no product are\n"
+"  listed, nothing is created.\n"
+"* \"Smart Import\" can't be applied while the columns of the key are not\n"
+"  chosen.\n"
+msgstr ""
+"\n"
+"智能导入：产品更新\n"
+"==================\n"
+"\n"
+"用“智能导入”（产品列表的齿轮菜单）按客户或供应商的文件更新产品，文件的列可以任意：\n"
+"\n"
+"* “内部参考号 + 名称”：一行只更新内部参考号和名称都相同的产品。比较名称时不区分空格、大小写和全角半角"
+"（“（计价单位：台）”等于“(计价单位: 台)”）。产品上原有的内部参考号和名称保持不变。\n"
+"* 内部参考号已属于另一个名称的产品，或名称已属于另一个内部参考号的产品：该行不导入，并列出与它冲突的产品。"
+"不会重复建同一个产品。\n"
+"* “只更新已有记录”：找不到产品的行会列出来，不新建任何产品。\n"
+"* 查找字段对应的列没选好之前，不能导入。\n"
+
+#. module: cux_smart_import_product_update
+#. odoo-python
+#: code:addons/cux_smart_import_product_update/models/smart_import_engine.py:0
+msgid ""
+"A product has the same name and no internal reference: the row is not "
+"imported."
+msgstr "已有同名产品，但它没有内部参考号：该行不导入。"
+
+#. module: cux_smart_import_product_update
+#. odoo-python
+#: code:addons/cux_smart_import_product_update/models/smart_import_engine.py:0
+msgid ""
+"A product has the same name with the internal reference “%s”: the row is not"
+" imported."
+msgstr "已有同名产品，它的内部参考号是“%s”：该行不导入。"
+
+#. module: cux_smart_import_product_update
+#. odoo-javascript
+#: code:addons/cux_smart_import_product_update/static/src/smart_import_dialog.js:0
+msgid ""
+"Choose the column of %s: the existing records are found with it. Click the "
+"title of the column to choose its field."
+msgstr "请为 %s 选好对应的列，要靠它找到已有记录。点击列标题可以选择字段。"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model.fields,field_description:cux_smart_import_product_update.field_cux_smart_import_engine__display_name
+#: model:ir.model.fields,field_description:cux_smart_import_product_update.field_cux_smart_import_job__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model.fields,field_description:cux_smart_import_product_update.field_cux_smart_import_engine__id
+#: model:ir.model.fields,field_description:cux_smart_import_product_update.field_cux_smart_import_job__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model.fields,field_description:cux_smart_import_product_update.field_cux_smart_import_job__mode
+msgid "Mode"
+msgstr "模式"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model,name:cux_smart_import_product_update.model_cux_smart_import_engine
+msgid "Smart Import Engine"
+msgstr "智能导入引擎"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model,name:cux_smart_import_product_update.model_cux_smart_import_job
+msgid "Smart Import Job"
+msgstr "智能导入任务"
+
+#. module: cux_smart_import_product_update
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import_product_update
+msgid "Smart Import: Product Updates"
+msgstr "智能导入：产品更新"
+
+#. module: cux_smart_import_product_update
+#. odoo-javascript
+#: code:addons/cux_smart_import_product_update/static/src/smart_import_dialog.xml:0
+msgid ""
+"The columns of the key must be chosen. Rows that match no existing record "
+"are listed and not imported."
+msgstr "必须为查找字段选好对应的列。找不到已有记录的行会列出来，不导入。"
+
+#. module: cux_smart_import_product_update
+#. odoo-python
+#: code:addons/cux_smart_import_product_update/models/smart_import_engine.py:0
+msgid ""
+"The internal reference “%(code)s” is the one of “%(product)s”, whose name is"
+" different: the row is not imported."
+msgstr "内部参考号“%(code)s”属于产品“%(product)s”，但名称不同：该行不导入。"
+
+#. module: cux_smart_import_product_update
+#: model:ir.model.fields.selection,name:cux_smart_import_product_update.selection__cux_smart_import_job__mode__update
+msgid "Update Existing Only"
+msgstr "只更新已有"
+
+#. module: cux_smart_import_product_update
+#: model:ir.module.module,summary:base.module_cux_smart_import_product_update
+msgid ""
+"Update products from any Excel file, finding them by their internal "
+"reference and their name together."
+msgstr "从任意 Excel 文件更新产品，按内部参考号和名称一起查找产品。"
+
+#. module: cux_smart_import_product_update
+#. odoo-javascript
+#: code:addons/cux_smart_import_product_update/static/src/smart_import_dialog.xml:0
+msgid "Update the existing records only, create nothing"
+msgstr "只更新已有记录，不新建"

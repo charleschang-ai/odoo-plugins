@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cux_spreadsheet_view_list" model="ir.ui.view">
+        <field name="name">cux.spreadsheet.list</field>
+        <field name="model">cux.spreadsheet</field>
+        <field name="arch" type="xml">
+            <list string="Online Spreadsheets" js_class="cux_spreadsheet_list">
+                <field name="name"/>
+                <field name="res_name" string="Document"/>
+                <field name="source_attachment_id" optional="show"/>
+                <field name="write_uid" string="Last Editor" optional="show"/>
+                <field name="write_date" string="Last Edited" optional="show"/>
+                <button name="action_open" type="object" string="Open" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_spreadsheet_view_kanban" model="ir.ui.view">
+        <field name="name">cux.spreadsheet.kanban</field>
+        <field name="model">cux.spreadsheet</field>
+        <field name="arch" type="xml">
+            <kanban action="action_open" type="object" class="o_cux_spreadsheet_kanban" js_class="cux_spreadsheet_kanban">
+                <templates>
+                    <t t-name="card" class="p-0">
+                        <div class="o_cux_spreadsheet_thumbnail border-bottom bg-100 d-flex align-items-center justify-content-center overflow-hidden">
+                            <field name="thumbnail" widget="image" invisible="not thumbnail" options="{'img_class': 'w-100'}"/>
+                            <i invisible="thumbnail" class="oi oi-3x text-300" data-icon="table_chart" title="Spreadsheet"/>
+                        </div>
+                        <div class="p-2">
+                            <field name="name" class="fw-bold d-block text-truncate"/>
+                            <field name="res_name" class="text-muted small d-block text-truncate"/>
+                            <footer class="pt-1">
+                                <field name="write_uid" widget="many2one_avatar_user" readonly="1"/>
+                                <field name="write_date" widget="date" class="ms-auto small text-muted"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="cux_spreadsheet_view_form" model="ir.ui.view">
+        <field name="name">cux.spreadsheet.form</field>
+        <field name="model">cux.spreadsheet</field>
+        <field name="arch" type="xml">
+            <form string="Online Spreadsheet">
+                <header>
+                    <button name="action_open" type="object" string="Open Spreadsheet" class="oe_highlight"
+                            invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Price list 2027"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="res_name" string="Document" invisible="not res_name"/>
+                            <field name="source_attachment_id" invisible="not source_attachment_id"/>
+                        </group>
+                        <group>
+                            <field name="write_uid" string="Last Editor"/>
+                            <field name="write_date" string="Last Edited"/>
+                        </group>
+                    </group>
+                    <div invisible="not import_notes_text">
+                        <label for="import_notes_text"/>
+                        <field name="import_notes_text" nolabel="1"/>
+                    </div>
+                    <notebook>
+                        <page name="versions" string="Versions" invisible="not version_ids">
+                            <field name="version_ids" readonly="1" nolabel="1">
+                                <list>
+                                    <field name="create_date" string="Date"/>
+                                    <field name="name" string="Name"/>
+                                    <field name="kind"/>
+                                    <field name="user_id"/>
+                                    <field name="size" optional="hide"/>
+                                    <button name="action_open" type="object" string="View" class="btn-link"/>
+                                    <button name="action_restore" type="object" string="Restore" class="btn-link"
+                                            confirm="Put this version back in the spreadsheet? The current content is kept as a version first."/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="backups" string="Replaced Files" invisible="not backup_attachment_ids">
+                            <field name="backup_attachment_ids" widget="many2many_binary" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cux_spreadsheet_version_view_list" model="ir.ui.view">
+        <field name="name">cux.spreadsheet.version.list</field>
+        <field name="model">cux.spreadsheet.version</field>
+        <field name="arch" type="xml">
+            <list string="Versions" create="0" edit="0" delete="0">
+                <field name="create_date" string="Date"/>
+                <field name="spreadsheet_id"/>
+                <field name="name" string="Name"/>
+                <field name="kind"/>
+                <field name="user_id"/>
+                <field name="size" optional="hide"/>
+                <button name="action_open" type="object" string="View" class="btn-link"/>
+                <button name="action_restore" type="object" string="Restore" class="btn-link"
+                        confirm="Put this version back in the spreadsheet? The current content is kept as a version first."/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cux_spreadsheet_view_search" model="ir.ui.view">
+        <field name="name">cux.spreadsheet.search</field>
+        <field name="model">cux.spreadsheet</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="my_spreadsheets" string="Created by Me" domain="[('create_uid', '=', uid)]"/>
+                <filter name="with_document" string="Linked to a Document" domain="[('res_model', '!=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="cux_spreadsheet_action_list" model="ir.actions.act_window">
+        <field name="name">Online Spreadsheets</field>
+        <field name="res_model">cux.spreadsheet</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Open an Excel file online</p>
+            <p>Click "Edit online" on an .xlsx attachment of a document (quotation, order, ...):
+                the spreadsheet made from it is listed here, and the file itself is kept unchanged.</p>
+            <p>Or click "Import Excel" to make a spreadsheet of a file of your computer.</p>
+        </field>
+    </record>
+
+    <menuitem id="cux_spreadsheet_menu_root" name="Online Spreadsheets" sequence="65"
+              web_icon="spreadsheet,static/description/icon.png" action="cux_spreadsheet_action_list"/>
+
+</odoo>

@@ -1,0 +1,221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cux_doc_preview
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 08:35+0000\n"
+"PO-Revision-Date: 2026-11-30 08:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_doc_preview
+#: model:ir.module.module,description:base.module_cux_doc_preview
+msgid ""
+"\n"
+"Word Preview\n"
+"============\n"
+"\n"
+"Open the Word attachments of the chatter in a read-only preview: click their\n"
+"card or the \"Preview\" button. Nothing changes in the file.\n"
+"\n"
+"* .docx files are drawn in the browser (docx-preview, Apache-2.0, with JSZip,\n"
+"  MIT, shipped in static/vendor): nothing to install on the server.\n"
+"* Old .doc files (Word 97-2003, also .wps files of WPS) are converted to PDF\n"
+"  by LibreOffice when it is installed on the server, and shown in the PDF\n"
+"  viewer as laid out in Word. The PDF is made once per file content and kept\n"
+"  30 days in the data directory. With LibreOffice, \"Page view\" shows a .docx\n"
+"  file the same way.\n"
+"* Without LibreOffice, a .doc file shows its text: paragraphs, tables, page\n"
+"  breaks and headings, without pictures, formatting, headers or footers.\n"
+"* Files named .doc that are really RTF files or web pages (saved by Word, WPS\n"
+"  or other software) are recognised by their content: web pages are shown\n"
+"  without their scripts, RTF files need LibreOffice.\n"
+"* The preview is isolated from the page: a sandboxed frame without scripts,\n"
+"  which loads nothing from outside (pictures are embedded).\n"
+"\n"
+"LibreOffice\n"
+"-----------\n"
+"Install LibreOffice and Chinese fonts on the Odoo server, for instance on\n"
+"Debian/Ubuntu: ``apt install libreoffice-writer fonts-noto-cjk``. The program\n"
+"is found on the PATH (soffice) or in the usual folders; another path is set in\n"
+"the system parameter ``cux_doc_preview.soffice_path``. Other parameters:\n"
+"``cux_doc_preview.timeout`` (seconds, default 60) and\n"
+"``cux_doc_preview.max_size_mb`` (default 50).\n"
+msgstr "\nWord 预览\n=========\n\n在只读预览里打开聊天栏中的 Word 附件：点附件卡片或“预览”按钮。文件本身不会被改动。\n\n* .docx 文件在浏览器里绘制（docx-preview，Apache-2.0 许可；JSZip，MIT 许可；随模块放在 static/vendor 里）：\n  服务器上不用安装任何东西。\n* 旧的 .doc 文件（Word 97-2003，以及 WPS 的 .wps 文件）在服务器装了 LibreOffice 时转换成 PDF，\n  用 PDF 查看器按 Word 的版式显示。同样内容的文件只转换一次，PDF 在数据目录里保留 30 天。\n  装了 LibreOffice 后，.docx 文件也可以用“页面视图”这样显示。\n* 没有 LibreOffice 时，.doc 文件显示其中的文字：段落、表格、分页和标题，不含图片、格式、页眉和页脚。\n* 名为 .doc、实际是 RTF 文件或网页的文件（由 Word、WPS 或其他软件保存）按内容识别：\n  网页去掉脚本后显示，RTF 文件需要 LibreOffice。\n* 预览与页面隔离：沙箱框架，禁止脚本，不从外部加载任何内容（图片都内嵌在文档里）。\n\nLibreOffice\n-----------\n在 Odoo 服务器上安装 LibreOffice 和中文字体，例如 Debian/Ubuntu：\n``apt install libreoffice-writer fonts-noto-cjk``。程序会在 PATH（soffice）或常见目录里查找，\n其他路径在系统参数 ``cux_doc_preview.soffice_path`` 里设置。其他参数：\n``cux_doc_preview.timeout``（秒，默认 60）和 ``cux_doc_preview.max_size_mb``（默认 50）。\n"
+
+#. module: cux_doc_preview
+#: model:ir.model,name:cux_doc_preview.model_ir_attachment
+msgid "Attachment"
+msgstr "附件"
+
+#. module: cux_doc_preview
+#: model:ir.model.fields,field_description:cux_doc_preview.field_ir_attachment__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Download"
+msgstr "下载"
+
+#. module: cux_doc_preview
+#: model:ir.model.fields,field_description:cux_doc_preview.field_ir_attachment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Loading... The first opening of a file may take a few seconds."
+msgstr "加载中…第一次打开文件可能需要几秒钟。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"Only the text is shown: pictures, formatting, headers and footers are left "
+"out. Install LibreOffice on the server to see the document as laid out in "
+"Word."
+msgstr "只显示文字：图片、格式、页眉和页脚不显示。在服务器上安装 LibreOffice 后可按 Word 的版式显示。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Page view"
+msgstr "页面视图"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/attachment_list_patch.js:0
+#: code:addons/cux_doc_preview/static/src/attachment_list_patch.xml:0
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Preview"
+msgstr "预览"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid ""
+"Preview only: the layout may differ a little from Word or WPS. Download the "
+"file to edit it."
+msgstr "仅预览：排版可能与 Word 或 WPS 略有不同。需要修改请下载文件。"
+
+#. module: cux_doc_preview
+#: model:ir.module.module,summary:base.module_cux_doc_preview
+msgid ""
+"Preview the Word attachments (.doc, .docx) of any document in the browser."
+msgstr "在浏览器里预览任意单据的 Word 附件（.doc、.docx）。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Quick view"
+msgstr "快速预览"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Show the document as drawn in the browser"
+msgstr "显示浏览器绘制的文档"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.xml:0
+msgid "Show the pages as laid out by LibreOffice on the server"
+msgstr "显示服务器上 LibreOffice 排好版的页面"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"The document could not be laid out as in Word: only its text is shown (no "
+"pictures, formatting, headers or footers)."
+msgstr "无法按 Word 的版式显示这个文档：只显示其中的文字（没有图片、格式、页眉和页脚）。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
+msgid "The document is longer: download it to read the rest."
+msgstr "文档后面还有内容，请下载后查看全文。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
+msgid "The file could not be read (%(status)s)."
+msgstr "文件读取失败（%(status)s）。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid "The page view could not be made for this file."
+msgstr "无法为这个文件生成页面视图。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"This document could not be read for the preview: download it to open it."
+msgstr "无法读取这个文档来预览，请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
+msgid "This document could not be shown: download it to open it."
+msgstr "这个文档无法显示，请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid "This document is protected by a password: download it to open it."
+msgstr "这个文档设置了密码，请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"This file can only be shown when LibreOffice is installed on the server: "
+"download it to open it."
+msgstr "服务器上安装 LibreOffice 后才能预览这个文件，请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"This file could not be converted for the preview: download it to open it."
+msgstr "这个文件无法转换为预览，请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid "This file is empty."
+msgstr "这个文件是空的。"
+
+#. module: cux_doc_preview
+#. odoo-python
+#: code:addons/cux_doc_preview/models/ir_attachment.py:0
+msgid ""
+"This file is too big for the preview (more than %(size)s MB): download it to"
+" open it."
+msgstr "文件太大，无法预览（超过 %(size)s MB），请下载后打开。"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
+#: model:ir.module.module,shortdesc:base.module_cux_doc_preview
+msgid "Word Preview"
+msgstr "Word 预览"
+
+#. module: cux_doc_preview
+#. odoo-javascript
+#: code:addons/cux_doc_preview/static/src/word_preview_action.js:0
+msgid "[picture]"
+msgstr "[图片]"

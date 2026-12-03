@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_excel_paste.PasteDialog">
+        <Dialog size="'fs'" title="this.title" contentClass="'o_cux_paste_dialog'">
+            <t t-if="this.state.step === 'input'">
+                <p class="mb-2">Copy the cells in Excel (with or without their header row), then press Ctrl+V in the box below.</p>
+                <textarea class="form-control o_cux_paste_input font-monospace" rows="8"
+                          placeholder="Paste here..."
+                          t-ref="this.inputRef"
+                          t-on-paste="this.onPasteInput"/>
+                <div t-if="this.state.error" class="alert alert-warning mt-2 mb-0" role="alert" t-out="this.state.error"/>
+            </t>
+            <t t-else="">
+                <t t-set="view" t-value="this.view"/>
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                    <span class="text-muted" t-out="this.sizeLabel"/>
+                    <div class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" id="o_cux_paste_has_header"
+                               t-att-checked="this.state.hasHeader"
+                               t-att-disabled="this.state.busy or this.state.rows.length &lt; 2 or this.hasApplied"
+                               t-on-change="this.onToggleHeader"/>
+                        <label class="form-check-label" for="o_cux_paste_has_header">First row is a header</label>
+                    </div>
+                    <div class="btn-group btn-group-sm o_cux_paste_filters" role="group">
+                        <button type="button" class="btn"
+                                t-att-class="view.filter === 'all' ? 'btn-primary' : 'btn-outline-secondary'"
+                                t-on-click="() => this.setFilter('all')" t-out="this.filterLabel('all', view)"/>
+                        <button type="button" class="btn"
+                                t-att-class="view.filter === 'problems' ? 'btn-danger' : (view.counts.problems ? 'btn-outline-danger' : 'btn-outline-secondary')"
+                                t-on-click="() => this.setFilter('problems')" t-out="this.filterLabel('problems', view)"/>
+                        <button type="button" class="btn"
+                                t-att-class="view.filter === 'warnings' ? 'btn-warning' : 'btn-outline-secondary'"
+                                t-on-click="() => this.setFilter('warnings')" t-out="this.filterLabel('warnings', view)"/>
+                    </div>
+                    <span t-if="this.hasRememberedLayout" class="badge text-bg-info">Layout remembered from a previous paste</span>
+                    <span t-if="this.state.busy and this.state.busy !== 'apply'" class="text-muted small">
+                        <span class="spinner-border spinner-border-sm me-1" role="status"/> Matching...
+                    </span>
+                    <button t-if="view.excluded" type="button" class="btn btn-link p-0 ms-auto"
+                            t-att-disabled="this.state.busy" t-on-click="this.restoreRows">
+                        Restore the skipped rows
+                    </button>
+                    <button type="button" class="btn btn-link p-0" t-att-class="{'ms-auto': !view.excluded}"
+                            t-att-disabled="this.state.busy" t-on-click="this.onPasteAgain">
+                        Paste other cells
+                    </button>
+                </div>
+                <div t-if="this.hasRecordColumn" class="d-flex flex-wrap align-items-center gap-2 mb-2 o_cux_paste_missing_mode">
+                    <span class="fw-bold">Records not found:</span>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button t-foreach="['ask', 'create', 'skip']" t-as="mode" t-key="mode" type="button" class="btn"
+                                t-att-class="this.state.missingMode === mode ? (mode === 'create' ? 'btn-primary' : (mode === 'skip' ? 'btn-secondary' : 'btn-dark')) : 'btn-outline-secondary'"
+                                t-att-data-mode="mode"
+                                t-att-title="this.missingModeTitle(mode, view)"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.setMissingMode(mode)"
+                                t-out="this.missingModeLabel(mode, view)"/>
+                    </div>
+                    <span class="text-muted small">
+                        <t t-if="this.state.missingMode === 'create'">Created only when the rows are added; each row can still be changed.</t>
+                        <t t-elif="this.state.missingMode === 'skip'">Their rows are left out; tick a row to handle it.</t>
+                        <t t-else="">Shown as problems below, to handle row by row.</t>
+                    </span>
+                </div>
+                <div t-if="this.state.truncated" class="alert alert-warning py-1 mb-2" role="alert">
+                    Only the first 1000 rows are used.
+                </div>
+                <div t-if="this.state.truncatedColumns" class="alert alert-warning py-1 mb-2" role="alert">
+                    Only the first 60 columns are used.
+                </div>
+                <div t-if="view.counts.problems" class="alert alert-danger py-2 mb-2 o_cux_paste_problems" role="alert">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="me-auto" t-out="this.problemsLabel(view)"/>
+                        <button t-if="view.filter !== 'problems'" type="button" class="btn btn-sm btn-outline-danger"
+                                t-on-click="() => this.setFilter('problems')">Show them</button>
+                        <button t-if="view.counts.failed" type="button" class="btn btn-sm btn-outline-danger o_cux_paste_retry"
+                                t-att-disabled="this.state.busy" t-on-click="this.retryFailed">Try the failed rows again</button>
+                        <button type="button" class="btn btn-sm btn-danger o_cux_paste_skip_problems"
+                                t-att-disabled="this.state.busy" t-on-click="this.skipProblemRows">Skip these rows</button>
+                    </div>
+                    <div t-foreach="view.problemColumns" t-as="col" t-key="col"
+                         class="d-flex flex-wrap align-items-center gap-1 mt-2 o_cux_paste_problem_column"
+                         t-att-data-col="col">
+                        <span class="small me-1">
+                            <span class="fw-bold" t-out="this.columnLabel(col)"/>: <t t-out="this.problemLabel(col, view)"/>
+                        </span>
+                        <button t-if="this.canLeaveEmpty(col)" type="button"
+                                class="btn btn-sm btn-outline-secondary bg-white o_cux_paste_blank_all"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.blankAll(col)">Leave them empty</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger bg-white o_cux_paste_skip_all"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.skipAll(col)">Skip their rows</button>
+                        <button type="button" class="btn btn-sm btn-link o_cux_paste_batch"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.openBatch(col)">Choose for each value...</button>
+                    </div>
+                </div>
+                <p t-else="" class="text-muted small mb-2">Check the field of each column: click a column title to choose among all the fields, or type to search one; clear it to ignore the column. Red cells cannot be used: pick or create the right record, leave the cell empty or skip the row, one by one or for a whole column at once. "Change" under a cell searches another record. The records to create are only created when the rows are added.</p>
+                <div class="o_cux_paste_grid border">
+                    <table class="table table-sm table-bordered align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="o_cux_paste_rowhead"/>
+                                <th t-foreach="this.columnIndexes" t-as="col" t-key="col" class="o_cux_paste_colhead"
+                                    t-att-class="{'o_cux_paste_colhead_ignored': !this.state.mapping[col]}">
+                                    <SelectMenu
+                                        class="'o_cux_paste_field_select'"
+                                        togglerClass="'form-control-sm'"
+                                        choices="this.ignoreChoices"
+                                        groups="this.columnGroups(col)"
+                                        value="this.state.mapping[col] || null"
+                                        autoSort="false"
+                                        placeholder="this.ignoreLabel"
+                                        searchPlaceholder="this.searchPlaceholder"
+                                        disabled="this.state.busy === 'apply' or this.state.busy === 'analyze'"
+                                        onSelect="(value) => this.onMappingChange(col, value)"
+                                    />
+                                    <div class="o_cux_paste_colhint small text-muted text-truncate fw-normal"
+                                         t-att-title="this.columnHint(col)">
+                                        <t t-out="this.columnHint(col)"/>
+                                        <span t-if="this.columnBadge(col)" class="badge text-bg-light ms-1" t-out="this.columnBadge(col)"/>
+                                    </div>
+                                    <div t-if="this.columnNote(col)" class="o_cux_paste_colnote small fw-normal text-warning"
+                                         t-out="this.columnNote(col)"/>
+                                    <div t-if="view.problems[col]" class="o_cux_paste_missing small fw-normal">
+                                        <span class="text-danger" t-out="this.problemLabel(col, view)"/>
+                                        <a t-if="!this.state.busy" href="#" class="ms-1 o_cux_paste_batch_link"
+                                           t-on-click.prevent="() => this.openBatch(col)">Choose for each value...</a>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-if="!view.entries.length">
+                                <td t-att-colspan="this.columnIndexes.length + 1" class="text-center text-muted py-4">No row to show with this filter.</td>
+                            </tr>
+                            <t t-foreach="view.entries" t-as="entry" t-key="entry.index">
+                            <t t-set="row" t-value="entry.row"/>
+                            <t t-set="status" t-value="view.statuses[entry.index]"/>
+                            <tr t-att-class="this.rowClass(entry, view)">
+                                <td class="o_cux_paste_rowhead" t-att-title="this.rowMessage(entry.index, view)">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <input type="checkbox" class="form-check-input mt-0"
+                                               t-att-checked="view.included[entry.index]"
+                                               t-att-disabled="this.state.busy === 'apply' or status === 'done'"
+                                               t-on-change="() => this.toggleRow(entry.index)"/>
+                                        <span class="text-muted small" t-out="entry.index + 1"/>
+                                        <i t-if="status === 'ok'" class="oi oi-fw text-success" data-icon="check"/>
+                                        <i t-elif="status === 'warning'" class="oi oi-fw text-warning" data-icon="warning"/>
+                                        <i t-elif="status === 'error' or status === 'failed'" class="oi oi-fw text-danger" data-icon="error"/>
+                                        <span t-elif="status === 'done'" class="badge text-bg-success">Added</span>
+                                        <span t-elif="status === 'total'" class="text-muted fw-bold px-1" t-out="'Σ'"/>
+                                    </div>
+                                </td>
+                                <td t-foreach="this.columnIndexes" t-as="col" t-key="col"
+                                    t-att-class="this.cellClass(entry.index, col)">
+                                    <t t-set="cell" t-value="this.getCell(entry.index, col)"/>
+                                    <div class="o_cux_paste_raw text-truncate" t-att-title="row[col]" t-out="row[col]"/>
+                                    <t t-if="cell and view.included[entry.index] and status !== 'total' and status !== 'done'">
+                                        <div t-if="this.isUnread(cell) and this.state.busy !== 'apply'">
+                                            <t t-set="creatable" t-value="this.creatable(col)"/>
+                                            <select class="form-select form-select-sm mt-1 o_cux_paste_pick"
+                                                    t-on-change="(ev) => this.onPick(entry.index, col, ev)">
+                                                <option value="">Choose...</option>
+                                                <t t-if="this.isPickable(col)">
+                                                    <option t-foreach="cell.candidates" t-as="candidate" t-key="candidate[0]"
+                                                            t-att-value="candidate[0]" t-out="candidate[1]"/>
+                                                    <option value="__search">Search more...</option>
+                                                    <option t-if="creatable === 'quick'" value="__create">Create this record</option>
+                                                    <option t-if="creatable" value="__create_edit">Create and edit...</option>
+                                                </t>
+                                                <option t-if="this.canLeaveEmpty(col)" value="__blank">Leave this cell empty</option>
+                                                <option value="__batch">Handle all the values of this column...</option>
+                                            </select>
+                                        </div>
+                                        <div t-elif="this.showDisplay(entry.index, col, cell) or this.isPickable(col)" class="o_cux_paste_display small text-truncate">
+                                            <span t-if="this.showDisplay(entry.index, col, cell)" t-att-title="cell.display" t-out="cell.display"/>
+                                            <a t-if="cell.toCreate" href="#" class="ms-1 o_cux_paste_cancel_create"
+                                               t-on-click.prevent="() => this.cancelCreate(col, row[col])">Undo</a>
+                                            <a t-elif="cell.picked or cell.blanked" href="#" class="ms-1"
+                                               t-on-click.prevent="() => this.clearPick(col, row[col])">Undo</a>
+                                            <a t-elif="this.isPickable(col) and this.state.busy !== 'apply'" href="#" class="ms-1 o_cux_paste_change"
+                                               title="Search another record, or create one"
+                                               t-on-click.prevent="() => this.searchMore(entry.index, col)">Change</a>
+                                        </div>
+                                        <div t-if="cell.message and !cell.picked" class="o_cux_paste_message small text-truncate"
+                                             t-att-title="cell.message" t-out="cell.message"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr t-if="status === 'failed'" class="o_cux_paste_failure">
+                                <td/>
+                                <td t-att-colspan="this.columnIndexes.length" class="text-danger small">
+                                    <i class="oi oi-fw" data-icon="error"/>
+                                    <span class="fw-bold">Could not be added:</span>
+                                    <span class="text-prewrap" t-out="this.state.failures[entry.index]"/>
+                                </td>
+                            </tr>
+                            </t>
+                        </tbody>
+                        <tfoot t-if="view.totals.show">
+                            <tr class="o_cux_paste_totals">
+                                <td class="o_cux_paste_rowhead fw-bold">Total</td>
+                                <td t-foreach="this.columnIndexes" t-as="col" t-key="col">
+                                    <t t-set="total" t-value="view.totals.columns[col]"/>
+                                    <t t-if="total">
+                                        <div class="fw-bold" t-out="total.sumLabel"/>
+                                        <div t-if="total.checkLabel" class="small"
+                                             t-att-class="total.match ? 'text-success' : 'text-danger'"
+                                             t-out="total.checkLabel"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="!this.canApply" t-on-click="this.onApply">
+                    <t t-if="this.state.busy === 'apply' and this.state.progress">
+                        <span class="spinner-border spinner-border-sm me-1" role="status"/>
+                        <t t-out="this.state.progress.done"/> / <t t-out="this.state.progress.total"/>
+                    </t>
+                    <t t-else="" t-out="this.applyLabel"/>
+                </button>
+                <button class="btn btn-secondary" t-att-disabled="this.state.busy === 'apply'" t-on-click="this.props.close" t-out="this.closeLabel"/>
+                <t t-if="this.state.step === 'map'">
+                    <t t-set="footerView" t-value="this.view"/>
+                    <t t-set="summary" t-value="this.summary(footerView)"/>
+                    <span t-if="footerView.totals.balance" class="badge ms-2"
+                          t-att-class="footerView.totals.balance.ok ? 'text-bg-success' : 'text-bg-danger'"
+                          t-out="footerView.totals.balance.label"/>
+                    <span class="ms-auto text-muted small o_cux_paste_summary">
+                        <span t-if="summary.done" class="text-success fw-bold me-2" t-out="summary.done"/>
+                        <span class="text-success" t-out="summary.ready"/>
+                        <span t-if="summary.creates" class="text-info ms-2 o_cux_paste_create_count" t-out="summary.creates"/>
+                        <span t-if="summary.problems" class="text-danger ms-2" t-out="summary.problems"/>
+                        <span t-if="summary.skipped" class="ms-2" t-out="summary.skipped"/>
+                    </span>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

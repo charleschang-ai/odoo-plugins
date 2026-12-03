@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <div t-name="cux_doc_preview.WordPreview" class="o_action o_cux_word_preview d-flex flex-column h-100">
+        <ControlPanel display="{ buttons: true }">
+            <t t-set-slot="control-panel-buttons">
+                <button class="btn btn-secondary o_cux_word_download" t-on-click="() => this.download()">Download</button>
+                <button t-if="this.state.view === 'docx' and this.state.canPdf"
+                        class="btn btn-secondary o_cux_word_page_view"
+                        t-att-disabled="this.state.status === 'loading'"
+                        t-on-click="() => this.showPageView()"
+                        title="Show the pages as laid out by LibreOffice on the server">Page view</button>
+                <button t-if="this.state.view === 'pdf' and this.state.kind === 'docx'"
+                        class="btn btn-secondary o_cux_word_quick_view"
+                        t-att-disabled="this.state.status === 'loading'"
+                        t-on-click="() => this.showQuickView()"
+                        title="Show the document as drawn in the browser">Quick view</button>
+            </t>
+            <t t-set-slot="control-panel-status-indicator">
+                <span class="badge text-bg-secondary ms-2">Preview</span>
+            </t>
+        </ControlPanel>
+        <div t-if="this.state.status === 'loading'" class="o_cux_word_message p-4 text-muted">
+            Loading... The first opening of a file may take a few seconds.
+        </div>
+        <div t-elif="this.state.status === 'error'" class="o_cux_word_message alert alert-warning m-3" role="alert">
+            <t t-out="this.state.error"/>
+        </div>
+        <t t-if="this.state.status === 'ready'">
+            <div t-if="this.state.notice" class="o_cux_word_notice alert alert-warning rounded-0 mb-0 py-2" role="status">
+                <t t-out="this.state.notice"/>
+            </div>
+            <div t-else="" class="alert alert-info rounded-0 mb-0 py-2" role="status">
+                Preview only: the layout may differ a little from Word or WPS. Download the file to edit it.
+            </div>
+        </t>
+        <iframe class="o_cux_word_frame flex-grow-1 border-0 w-100"
+                t-att-class="{ 'd-none': !this.frameVisible or this.state.status === 'loading' }"
+                sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                t-ref="this.frameRef"/>
+        <iframe t-if="this.state.view === 'pdf' and this.state.status !== 'error'"
+                class="o_cux_word_pdf flex-grow-1 border-0 w-100"
+                t-att-class="{ 'd-none': this.state.status === 'loading' }"
+                t-att-src="this.state.pdfUrl"/>
+    </div>
+
+</templates>

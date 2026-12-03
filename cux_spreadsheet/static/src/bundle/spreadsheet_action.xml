@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <div t-name="cux_spreadsheet.SpreadsheetAction" class="o_action o_cux_spreadsheet_action d-flex flex-column h-100" t-ref="this.rootRef">
+        <ControlPanel display="{ buttons: true }">
+            <t t-set-slot="control-panel-status-indicator">
+                <t t-if="this.ui.isSmall" t-call="cux_spreadsheet.SpreadsheetAction.Status"/>
+            </t>
+            <t t-set-slot="control-panel-buttons">
+                <div class="o_cux_spreadsheet_buttons d-flex align-items-center gap-1">
+                    <button class="btn btn-secondary o_cux_spreadsheet_back me-2" t-att-title="this.backTitle"
+                            t-on-click="() => this.goBack()">
+                        <i class="oi me-1" data-icon="arrow_back" role="img"/>Back
+                    </button>
+                    <!-- the breadcrumbs, their last item is the name of the spreadsheet (editable) -->
+                    <div t-if="!this.ui.isSmall" class="o_cux_spreadsheet_breadcrumbs d-flex align-items-center gap-1 min-w-0 me-2"
+                         t-att-class="{ o_cux_spreadsheet_renamable: this.canRename }">
+                        <Breadcrumbs breadcrumbs="this.breadcrumbs">
+                            <t t-set-slot="breadcrumb-additional-actions">
+                                <t t-call="cux_spreadsheet.SpreadsheetAction.Name"/>
+                            </t>
+                            <t t-set-slot="breadcrumb-status-indicator">
+                                <t t-call="cux_spreadsheet.SpreadsheetAction.Status"/>
+                            </t>
+                        </Breadcrumbs>
+                    </div>
+                    <t t-else="" t-call="cux_spreadsheet.SpreadsheetAction.Name"/>
+                    <t t-if="this.state.status === 'ready'">
+                        <button t-if="!this.state.isPreview and !this.state.isVersion" class="btn btn-secondary o_cux_spreadsheet_versions"
+                                t-on-click="() => this.openVersions()">Versions</button>
+                        <Dropdown>
+                            <button class="btn btn-secondary o_cux_spreadsheet_export" t-att-disabled="this.state.busy">
+                                Export <i class="oi" data-icon="arrow_drop_down" role="img"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem class="'o_cux_spreadsheet_download'" onSelected="() => this.download()">
+                                    Download (.xlsx)
+                                </DropdownItem>
+                                <DropdownItem t-if="!this.state.isPreview and !this.state.isVersion and this.state.resModel"
+                                              class="'o_cux_spreadsheet_save_attachment'" onSelected="() => this.saveAsAttachment()">
+                                    Save as New File on <t t-out="this.state.resName"/>
+                                </DropdownItem>
+                                <DropdownItem t-if="!this.state.isPreview and this.state.canReplaceSource and !this.state.readonly"
+                                              class="'o_cux_spreadsheet_replace'" onSelected="() => this.replaceSource()">
+                                    Replace Original File
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </t>
+                </div>
+            </t>
+        </ControlPanel>
+        <div t-if="this.state.status === 'loading'" class="o_cux_spreadsheet_message p-4 text-muted">Loading...</div>
+        <div t-elif="this.state.status === 'error'" class="o_cux_spreadsheet_message alert alert-danger m-3" role="alert"
+             t-out="this.state.error"/>
+        <t t-else="">
+            <div t-if="this.state.isPreview" class="alert alert-info rounded-0 mb-0 py-2" role="status">
+                Preview only: you may not edit the document of this file.
+            </div>
+            <div t-elif="this.state.isVersion" class="o_cux_spreadsheet_version_banner alert alert-info rounded-0 mb-0 py-2 d-flex align-items-center gap-2" role="status">
+                <span>You are looking at an older version: it can't be changed.</span>
+                <button t-if="this.state.canRestore" class="btn btn-sm btn-primary o_cux_spreadsheet_restore"
+                        t-on-click="() => this.confirmRestore(this.versionId)">Restore This Version</button>
+                <button class="btn btn-sm btn-secondary" t-on-click="() => this.openSpreadsheet()">Open the Current Spreadsheet</button>
+            </div>
+            <div t-elif="this.state.readonly" class="alert alert-info rounded-0 mb-0 py-2" role="status">
+                You may not modify this document: you see the spreadsheet live, without editing it.
+            </div>
+            <div t-if="this.state.showNotes" class="o_cux_spreadsheet_notes alert alert-warning rounded-0 mb-0 py-2" role="status">
+                <div class="d-flex align-items-start gap-2">
+                    <div class="flex-grow-1 text-break o_cux_spreadsheet_notes_text">
+                        <strong>Opened from an Excel file: some of its content is not kept.</strong>
+                        <span t-if="this.state.sourceAttachment"> The original file is left unchanged.</span>
+                        <ul class="mb-0 mt-1">
+                            <li t-foreach="this.state.notes" t-as="note" t-key="note_index" t-out="note"/>
+                        </ul>
+                    </div>
+                    <button class="btn btn-sm btn-secondary flex-shrink-0" t-on-click="() => this.state.showNotes = false">Got It</button>
+                </div>
+            </div>
+            <div class="o_cux_spreadsheet_container flex-grow-1 position-relative">
+                <SpreadsheetComponent model="this.model"/>
+            </div>
+        </t>
+    </div>
+
+    <t t-name="cux_spreadsheet.SpreadsheetAction.Name">
+        <input t-if="this.canRename"
+               class="o_cux_spreadsheet_name form-control form-control-sm" type="text"
+               title="Name of the spreadsheet" aria-label="Name of the spreadsheet"
+               t-att-value="this.state.name" t-on-change="(ev) => this.rename(ev)"/>
+    </t>
+
+    <t t-name="cux_spreadsheet.SpreadsheetAction.Status">
+        <span t-if="this.state.status === 'ready' and !this.state.readonly"
+              class="o_cux_spreadsheet_save_status ms-1 small text-muted text-nowrap" t-out="this.syncLabel"/>
+        <span t-if="this.state.status === 'ready' and this.state.readonly"
+              class="badge text-bg-secondary ms-1">Read-only</span>
+        <span t-if="this.state.status === 'ready' and this.state.others.length"
+              class="o_cux_spreadsheet_others badge text-bg-info ms-1" t-att-title="this.othersLabel">
+            <i class="oi me-1" data-icon="group" role="img"/><t t-out="this.state.others.length"/>
+        </span>
+    </t>
+
+</templates>

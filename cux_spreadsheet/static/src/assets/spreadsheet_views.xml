@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_spreadsheet.ImportXlsxButton">
+        <FileInput t-if="!this.env.inDialog" route="'/cux_spreadsheet/import_xlsx'" acceptedFileExtensions="'.xlsx'"
+                   onUpload="(result) => this.onCuxXlsxUploaded(result)">
+            <button type="button" class="btn btn-secondary o_cux_import_xlsx" title="Make an online spreadsheet of an Excel file (.xlsx)">
+                <i class="oi me-1" data-icon="upload" role="img"/>Import Excel
+            </button>
+        </FileInput>
+    </t>
+
+    <t t-name="cux_spreadsheet.KanbanView.Buttons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o-kanban-button-new')]" position="after">
+            <t t-call="cux_spreadsheet.ImportXlsxButton"/>
+        </xpath>
+    </t>
+
+    <t t-name="cux_spreadsheet.ListView.Buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="after">
+            <t t-call="cux_spreadsheet.ImportXlsxButton"/>
+        </xpath>
+    </t>
+
+</templates>

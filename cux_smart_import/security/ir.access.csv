@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_cux_smart_import_job_user,cux.smart.import.job.user,cux.smart.import.job,base.group_user,cru,"[('user_id', '=', user.id)]"
+access_cux_smart_import_job_system,cux.smart.import.job.system,cux.smart.import.job,base.group_system,crud,

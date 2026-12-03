@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_smart_import.SmartImportDialog">
+        <Dialog size="'xl'" title="this.title" contentClass="'o_cux_si_dialog'">
+            <t t-if="!this.state.target">
+                <div class="text-muted"><span class="spinner-border spinner-border-sm me-1" role="status"/> Loading...</div>
+            </t>
+
+            <!-- Step 1: the file -->
+            <t t-elif="this.state.step === 'upload'">
+                <p t-if="this.isDocument">Choose the document as it was sent to you: Excel, CSV, Word, or a PDF printed from a program (not a scan). Its customer or vendor, references and lines are read, and you can check everything before the draft is created.</p>
+                <p t-else="">Choose an Excel (.xlsx, .xls), CSV, Word or PDF file. The columns don't need any particular order or title: they are matched with the fields, and you can check them before anything is imported.</p>
+                <div t-if="!this.isDocument" class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" for="o_cux_si_mode">Existing records</label>
+                        <select id="o_cux_si_mode" class="form-select" t-on-change="this.onModeChange">
+                            <option value="create" t-att-selected="this.state.mode === 'create'">Create a new record for every row</option>
+                            <option t-if="this.state.target.key_fields.length" value="upsert"
+                                    t-att-selected="this.state.mode === 'upsert'">Update the existing records, create the others</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" t-if="this.state.mode === 'upsert'">
+                        <label class="form-label fw-bold" for="o_cux_si_key">Find existing records by</label>
+                        <select id="o_cux_si_key" class="form-select" t-on-change="this.onKeyFieldChange">
+                            <option t-foreach="this.state.target.key_fields" t-as="key" t-key="key.name"
+                                    t-att-value="key.name" t-att-selected="this.state.keyField === key.name"
+                                    t-out="key.label"/>
+                        </select>
+                        <div class="form-text">The column of this field must be mapped. Rows without a value create new records.</div>
+                    </div>
+                </div>
+                <label class="o_cux_si_drop d-flex flex-column align-items-center justify-content-center border rounded p-4 text-center"
+                       t-att-class="{'opacity-50': this.state.busy}">
+                    <input type="file" class="d-none" accept=".xlsx,.xlsm,.xls,.csv,.docx,.pdf"
+                           t-att-disabled="this.state.busy" t-on-change="this.onFileChange"/>
+                    <t t-if="this.state.busy === 'parse'">
+                        <span class="spinner-border mb-2" role="status"/>
+                        <span>Reading the file...</span>
+                    </t>
+                    <t t-else="">
+                        <i class="fa fa-file-text-o fa-2x mb-2 text-success" aria-hidden="true"/>
+                        <span class="fw-bold">Choose a file</span>
+                        <span t-if="this.state.target.images" class="text-muted small">Pictures in the cells are imported with their row (Excel, WPS and Excel 365 pictures).</span>
+                    </t>
+                </label>
+                <div t-if="this.state.error" class="alert alert-warning mt-2 mb-0" role="alert" t-out="this.state.error"/>
+            </t>
+
+            <!-- Step 2: the columns and the rows -->
+            <t t-elif="this.state.step === 'map'">
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                    <span class="fw-bold text-truncate" t-out="this.state.filename"/>
+                    <select t-if="this.state.sheets.length > 1" class="form-select form-select-sm w-auto"
+                            t-att-disabled="this.state.busy" t-on-change="this.onSheetChange">
+                        <option t-foreach="this.state.sheets" t-as="sheet" t-key="sheet_index"
+                                t-att-value="sheet_index" t-att-selected="sheet_index === this.state.sheetIndex"
+                                t-out="sheet.name"/>
+                    </select>
+                    <label class="d-flex align-items-center gap-1 mb-0">
+                        <span class="text-muted small text-nowrap">Header</span>
+                        <select class="form-select form-select-sm o_cux_si_header_select"
+                                t-att-disabled="this.state.busy" t-on-change="this.onHeaderRowChange">
+                            <option t-foreach="this.headerRowOptions" t-as="option" t-key="option.value"
+                                    t-att-value="option.value" t-att-selected="option.value === this.state.headerRow"
+                                    t-out="option.label"/>
+                        </select>
+                    </label>
+                    <span class="text-muted small" t-out="this.sizeLabel"/>
+                    <span t-if="this.hasRememberedLayout" class="badge text-bg-info">Layout remembered from a previous import</span>
+                    <span t-if="this.state.busy and this.state.busy !== 'apply'" class="text-muted small">
+                        <span class="spinner-border spinner-border-sm me-1" role="status"/> Matching...
+                    </span>
+                    <button type="button" class="btn btn-sm ms-auto o_cux_si_original_toggle"
+                            t-att-class="this.state.showOriginal ? 'btn-primary' : 'btn-outline-primary'"
+                            t-on-click="this.toggleOriginal">
+                        <i class="fa fa-file-text-o me-1" aria-hidden="true"/>
+                        <t t-if="this.state.showOriginal">Hide the original</t>
+                        <t t-else="">View the original</t>
+                    </button>
+                    <button type="button" class="btn btn-link p-0" t-att-disabled="this.state.busy" t-on-click="this.onChooseOtherFile">
+                        Choose another file
+                    </button>
+                </div>
+                <div t-foreach="this.state.warnings" t-as="warning" t-key="warning_index"
+                     class="alert alert-warning py-1 mb-2" role="alert" t-out="warning"/>
+                <div class="o_cux_si_body d-flex gap-2" t-att-class="{'o_cux_si_with_original': this.state.showOriginal}">
+                <div class="o_cux_si_main flex-grow-1">
+                <div t-if="this.isDocument" class="o_cux_si_document border rounded mb-2">
+                    <t t-set="doc" t-value="this.state.document"/>
+                    <div class="o_cux_si_doc_head d-flex align-items-center gap-2 px-2 py-1" role="button"
+                         t-att-class="{'border-bottom': doc.open}" t-on-click="this.toggleDocument">
+                        <i class="fa fa-fw" t-att-class="doc.open ? 'fa-caret-down' : 'fa-caret-right'" aria-hidden="true"/>
+                        <span class="fw-bold text-nowrap">Document</span>
+                        <span t-if="!doc.open" class="text-muted small text-truncate" t-att-title="this.documentSummary"
+                              t-out="this.documentSummary"/>
+                        <span t-if="this.fileTotalLabel" class="ms-auto small text-muted text-nowrap" t-out="this.fileTotalLabel"/>
+                    </div>
+                    <div t-if="doc.open" class="o_cux_si_doc_body px-2 py-2">
+                        <!-- the customer or vendor: one of the database, or created with the document -->
+                        <div class="o_cux_si_frow o_cux_si_partner">
+                            <label class="o_cux_si_flabel fw-bold text-body">
+                                <t t-out="this.partnerLabel"/><span class="text-danger ms-1">*</span>
+                            </label>
+                            <div class="o_cux_si_fvalue">
+                                <div class="d-flex align-items-center flex-wrap gap-2">
+                                    <div class="btn-group btn-group-sm o_cux_si_partner_mode" role="group">
+                                        <button type="button" class="btn"
+                                                t-att-class="doc.partnerMode === 'existing' ? 'btn-primary' : 'btn-outline-primary'"
+                                                t-on-click="() => this.setPartnerMode('existing')" t-out="this.existingPartnerLabel"/>
+                                        <button type="button" class="btn"
+                                                t-att-class="doc.partnerMode === 'new' ? 'btn-primary' : 'btn-outline-primary'"
+                                                t-on-click="() => this.setPartnerMode('new')" t-out="this.newPartnerLabel"/>
+                                    </div>
+                                    <t t-if="doc.partnerMode === 'existing'">
+                                        <div class="o_cux_si_partner_input">
+                                            <RecordSelector resModel="'res.partner'" resId="doc.partnerId || false"
+                                                            update="(resId) => this.onPartnerSelected(resId)"
+                                                            placeholder="this.partnerPlaceholder" fieldString="this.partnerLabel"
+                                                            context="this.props.context || {}"/>
+                                        </div>
+                                        <span t-if="this.partnerMatchInfo" class="badge rounded-pill"
+                                              t-att-class="'text-bg-' + this.partnerMatchInfo.tone" t-out="this.partnerMatchInfo.label"/>
+                                        <span t-if="this.partnerAlternatives.length" class="small text-muted text-truncate">
+                                            <t t-if="doc.partnerId">Or:</t><t t-else="">Maybe:</t>
+                                            <a t-foreach="this.partnerAlternatives" t-as="candidate" t-key="candidate[0]" href="#"
+                                               class="ms-2" t-on-click.prevent="() => this.setPartner({id: candidate[0], display_name: candidate[1]})"
+                                               t-out="candidate[1]"/>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <input class="o_input o_cux_si_partner_input" t-att-value="doc.newPartner.name"
+                                               t-att-placeholder="this.partnerLabel"
+                                               t-on-change="(ev) => this.setNewPartnerValue('name', ev.target.value)"/>
+                                        <span class="badge rounded-pill text-bg-info">Created with the document</span>
+                                        <a href="#" class="small" t-on-click.prevent="this.editNewPartner">More fields...</a>
+                                    </t>
+                                </div>
+                                <div t-if="doc.partnerText" class="o_cux_si_fhint text-muted text-truncate mt-1"
+                                     t-att-title="doc.partnerText + (this.partnerFileSummary ? ' · ' + this.partnerFileSummary : '')">
+                                    <i class="fa fa-file-text-o me-1" aria-hidden="true"/>In the file:
+                                    <span class="text-body" t-out="doc.partnerText"/>
+                                    <t t-if="this.partnerFileSummary"> · <t t-out="this.partnerFileSummary"/></t>
+                                </div>
+                                <div t-if="doc.partnerMode === 'new'" class="o_cux_si_newpartner mt-1">
+                                    <div t-foreach="this.newPartnerInputs" t-as="input" t-key="input.name" class="o_cux_si_frow">
+                                        <label class="o_cux_si_flabel" t-out="input.label"/>
+                                        <div class="o_cux_si_fvalue">
+                                            <RecordSelector t-if="input.name === 'country_id'" resModel="'res.country'"
+                                                            resId="doc.newPartner.country_id || false"
+                                                            update="(resId) => this.setNewPartnerValue('country_id', resId)"/>
+                                            <input t-else="" class="o_input" t-att-value="doc.newPartner[input.name] or ''"
+                                                   t-on-change="(ev) => this.setNewPartnerValue(input.name, ev.target.value)"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- the key fields, with what the file says under each one -->
+                        <div class="o_cux_si_fields">
+                            <div t-foreach="doc.fields" t-as="field" t-key="field.role" class="o_cux_si_frow">
+                                <label class="o_cux_si_flabel" t-att-title="field.label" t-out="field.label"/>
+                                <div class="o_cux_si_fvalue">
+                                    <RecordSelector t-if="field.type === 'many2one'" resModel="field.relation"
+                                                    resId="field.value || false" domain="this.fieldDomain(field)"
+                                                    fieldString="field.label" context="this.props.context || {}"
+                                                    update="(resId) => this.setFieldRecord(field, resId)"/>
+                                    <input t-else="" class="o_input" t-att-type="this.inputType(field)"
+                                           t-att-value="field.value or ''"
+                                           t-on-change="(ev) => this.setFieldValue(field.role, ev.target.value || null, ev.target.value)"/>
+                                    <div class="o_cux_si_fhint text-truncate" t-att-class="this.fieldHintClass(field)"
+                                         t-att-title="this.fieldHint(field)">
+                                        <t t-if="field.text and (field.value === null or field.value === undefined or field.value === false)">
+                                            <t t-out="this.fieldNotFoundLabel(field)"/> ·
+                                        </t>
+                                        <t t-out="this.fieldHint(field)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- what else the file says: kept in the chatter -->
+                        <div class="o_cux_si_frow o_cux_si_infos">
+                            <label class="o_cux_si_flabel" title="Kept in the chatter of the document, with the file">Other information</label>
+                            <div class="o_cux_si_fvalue">
+                                <div t-if="doc.infos.length or doc.extra.length" class="d-flex flex-wrap gap-1 mb-1">
+                                    <label t-foreach="doc.extra" t-as="item" t-key="item.name" class="o_cux_si_chip o_cux_si_extra"
+                                           t-att-class="{'o_cux_si_chip_off': !item.included}"
+                                           t-att-title="item.label + ': ' + item.display">
+                                        <input type="checkbox" class="form-check-input mt-0 me-1" t-att-checked="item.included"
+                                               t-on-change="() => this.toggleExtra(item.name)"/>
+                                        <i class="fa fa-pencil-square-o me-1 text-primary" aria-hidden="true"/>
+                                        <span class="text-truncate"><span class="text-muted"><t t-out="item.label"/>:</span> <t t-out="item.display"/></span>
+                                    </label>
+                                    <label t-foreach="doc.infos" t-as="item" t-key="item_index" class="o_cux_si_chip o_cux_si_info"
+                                           t-att-class="{'o_cux_si_chip_off': !item.included}"
+                                           t-att-title="item.label ? item.label + ': ' + item.value : item.value">
+                                        <input type="checkbox" class="form-check-input mt-0 me-1" t-att-checked="item.included"
+                                               t-on-change="() => this.toggleInfo(item_index)"/>
+                                        <span class="text-truncate"><span t-if="item.label" class="text-muted"><t t-out="item.label"/>:</span> <t t-out="item.value"/></span>
+                                    </label>
+                                </div>
+                                <textarea class="o_input o_cux_si_note" rows="1" placeholder="Add a note..."
+                                          t-att-value="doc.note" t-on-change="this.onNoteChange"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_cux_si_grid border rounded">
+                    <table class="table table-sm table-hover mb-0">
+                        <colgroup>
+                            <col class="o_cux_si_col_head"/>
+                            <col t-foreach="this.gridColumns" t-as="col" t-key="col" t-att-class="this.columnClass(col)"/>
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th class="o_cux_si_rowhead text-muted">
+                                    <i class="fa fa-question-circle" aria-hidden="true" t-att-title="this.gridHelp"/>
+                                </th>
+                                <th t-foreach="this.gridColumns" t-as="col" t-key="col" class="o_cux_si_colhead"
+                                    t-att-class="{'o_cux_si_colhead_ignored': this.isPictureColumn(col) ? !this.pictureValue(col) : !this.state.mapping[col]}">
+                                    <SelectMenu t-if="!this.isPictureColumn(col)"
+                                        class="'o_cux_si_field_select'"
+                                        togglerClass="'form-control-sm'"
+                                        choices="this.ignoreChoices"
+                                        groups="this.columnGroups(col)"
+                                        value="this.state.mapping[col] || null"
+                                        autoSort="false"
+                                        placeholder="this.ignoreLabel"
+                                        searchPlaceholder="this.searchPlaceholder"
+                                        disabled="this.state.busy === 'apply'"
+                                        onSelect="(value) => this.onMappingChange(col, value)"
+                                    />
+                                    <div t-if="this.hasPictures(col)" class="d-flex align-items-center gap-1 o_cux_si_picture_title"
+                                         t-att-class="{'mt-1': !this.isPictureColumn(col), 'o_cux_si_picture_ignored': !this.pictureValue(col)}">
+                                        <i class="fa fa-picture-o text-success" aria-hidden="true" title="Pictures of the column"/>
+                                        <SelectMenu
+                                            class="'o_cux_si_field_select flex-grow-1'"
+                                            togglerClass="'form-control-sm'"
+                                            choices="this.pictureIgnoreChoices"
+                                            groups="this.pictureGroups"
+                                            value="this.pictureValue(col)"
+                                            autoSort="false"
+                                            placeholder="this.pictureIgnoreLabel"
+                                            searchPlaceholder="this.searchPlaceholder"
+                                            disabled="this.state.busy === 'apply'"
+                                            onSelect="(value) => this.onPictureChange(col, value)"
+                                        />
+                                    </div>
+                                    <div class="o_cux_si_colsrc text-truncate" t-att-title="this.columnHint(col)">
+                                        <i t-if="this.columnHint(col)" class="fa fa-file-text-o me-1" aria-hidden="true"/>
+                                        <t t-out="this.columnHint(col)"/>
+                                    </div>
+                                    <t t-set="missing" t-value="this.missingTexts(col)"/>
+                                    <div t-if="missing.length" class="o_cux_si_missing text-truncate">
+                                        <span class="text-danger" t-out="this.missingLabel(missing)"/>
+                                        <a t-if="this.creatable(col) === 'quick' and !this.state.busy" href="#"
+                                           class="ms-1 o_cux_si_create_all"
+                                           t-on-click.prevent="() => this.createAllMissing(col)">Create them all</a>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="this.previewIndexes" t-as="row_index" t-key="row_index" t-att-class="this.rowClass(row_index)"
+                                t-on-mouseenter="() => this.focusRow(row_index)">
+                                <t t-set="row" t-value="this.dataRows[row_index]"/>
+                                <td class="o_cux_si_rowhead" t-att-title="this.rowMessage(row_index)">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <input type="checkbox" class="form-check-input mt-0"
+                                               t-att-checked="this.isIncluded(row_index)"
+                                               t-att-disabled="this.state.busy === 'apply'"
+                                               t-on-change="() => this.toggleRow(row_index)"/>
+                                        <t t-set="status" t-value="this.rowIcon(row_index)"/>
+                                        <i t-if="status === 'ok'" class="oi oi-fw text-success" data-icon="check"/>
+                                        <i t-elif="status === 'warning'" class="oi oi-fw text-warning" data-icon="warning"/>
+                                        <i t-elif="status === 'error'" class="oi oi-fw text-danger" data-icon="error"/>
+                                        <span t-elif="status === 'total'" class="oi-fw text-muted fw-bold text-center" t-out="'Σ'"/>
+                                        <span t-else="" class="oi-fw"/>
+                                        <span class="o_cux_si_rownum" t-out="this.rowNumber(row_index)"/>
+                                    </div>
+                                </td>
+                                <td t-foreach="this.gridColumns" t-as="col" t-key="col"
+                                    t-att-class="this.cellClass(row_index, col)" t-att-title="this.cellTitle(row_index, col)">
+                                    <t t-set="thumbs" t-value="this.cellThumbs(row_index, col)"/>
+                                    <t t-set="view" t-value="this.cellView(row_index, col)"/>
+                                    <div class="o_cux_si_cellline" t-att-class="{'justify-content-end': this.isNumberColumn(col)}">
+                                        <t t-foreach="thumbs" t-as="thumb" t-key="thumb_index">
+                                            <img t-if="thumb" t-att-src="thumb" alt="" class="o_cux_si_thumb"/>
+                                            <i t-else="" class="fa fa-picture-o text-muted" aria-hidden="true"/>
+                                        </t>
+                                        <span t-if="view.source" class="o_cux_si_src text-truncate" t-out="view.source"/>
+                                        <i t-if="view.source and view.value" class="fa fa-long-arrow-right o_cux_si_arrow" aria-hidden="true"/>
+                                        <span t-if="view.value" class="o_cux_si_val text-truncate" t-out="view.value"/>
+                                        <i t-if="view.warning and !view.pick" class="fa fa-exclamation-circle o_cux_si_warnicon" aria-hidden="true"/>
+                                        <a t-if="view.picked" href="#" class="o_cux_si_cellaction" title="Undo the choice"
+                                           t-on-click.prevent="() => this.clearPick(col, row[col])">
+                                            <i class="fa fa-undo" aria-hidden="true"/>
+                                        </a>
+                                        <a t-elif="view.change" href="#" class="o_cux_si_cellaction" title="Change"
+                                           t-on-click.prevent="() => this.searchMore(row_index, col)">
+                                            <i class="fa fa-pencil" aria-hidden="true"/>
+                                        </a>
+                                    </div>
+                                    <t t-if="view.pick">
+                                        <t t-set="cell" t-value="this.getCell(row_index, col)"/>
+                                        <t t-set="creatable" t-value="this.creatable(col)"/>
+                                        <select class="form-select form-select-sm o_cux_si_pick"
+                                                t-on-change="(ev) => this.onPick(row_index, col, ev)">
+                                            <option value="">Choose...</option>
+                                            <option t-foreach="cell.candidates" t-as="candidate" t-key="candidate[0]"
+                                                    t-att-value="candidate[0]" t-out="candidate[1]"/>
+                                            <option value="__search">Search more...</option>
+                                            <option t-if="creatable === 'quick'" value="__create">Create this record</option>
+                                            <option t-if="creatable" value="__create_edit">Create and edit...</option>
+                                        </select>
+                                    </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex align-items-center flex-wrap gap-2 mt-1 small">
+                    <span t-if="this.hiddenRowCount" class="text-muted" t-out="this.hiddenRowsLabel"/>
+                    <a t-if="this.autoSkippedCount or this.state.showSkipped" href="#" class="text-muted"
+                       t-on-click.prevent="this.toggleSkipped">
+                        <i class="fa me-1" t-att-class="this.state.showSkipped ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"/>
+                        <t t-out="this.skippedToggleLabel"/>
+                    </a>
+                    <span t-if="this.linesTotal !== null" class="ms-auto d-flex align-items-center gap-2 o_cux_si_linestotal">
+                        <span class="fw-bold" t-out="this.linesTotalLabel"/>
+                        <span t-if="this.totalCheck === 'same'" class="badge rounded-pill text-bg-success">
+                            <i class="fa fa-check me-1" aria-hidden="true"/>Same as the file
+                        </span>
+                        <span t-elif="this.totalCheck === 'different'" class="badge rounded-pill text-bg-warning"
+                              t-att-title="this.totalDifferentLabel">
+                            <i class="fa fa-exclamation-triangle me-1" aria-hidden="true"/>
+                            <t t-out="this.fileTotalLabel"/>
+                        </span>
+                    </span>
+                </div>
+
+                </div>
+                <aside t-if="this.state.showOriginal" class="o_cux_si_original border rounded d-flex flex-column">
+                    <div class="o_cux_si_original_head d-flex align-items-center gap-2 px-2 py-1 border-bottom">
+                        <i class="fa fa-file-text-o text-muted" aria-hidden="true"/>
+                        <span class="fw-bold small text-truncate" t-att-title="this.state.filename" t-out="this.state.filename"/>
+                        <span t-if="!this.isPdf and this.state.sheets.length > 1" class="badge text-bg-light" t-out="this.sheet.name"/>
+                        <a t-if="this.state.attachmentId" class="ms-auto small text-nowrap" t-att-href="this.originalDownloadUrl"
+                           target="_blank" rel="noopener">Download</a>
+                        <button type="button" class="btn btn-sm btn-link p-0 text-muted" t-att-class="{'ms-auto': !this.state.attachmentId}"
+                                title="Hide the original" t-on-click="this.toggleOriginal">
+                            <i class="fa fa-times" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <iframe t-if="this.isPdf and this.state.attachmentId" class="o_cux_si_original_pdf flex-grow-1 border-0"
+                            t-att-src="this.originalUrl" title="Original document"/>
+                    <div t-else="" class="o_cux_si_original_sheet flex-grow-1">
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="o_cux_si_orig_rownum"/>
+                                    <th t-foreach="this.columnIndexes" t-as="col" t-key="col" class="text-center text-muted fw-normal"
+                                        t-out="this.columnLetter(col)"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.originalRows" t-as="row" t-key="row_index"
+                                    t-att-class="this.originalRowClass(row_index)" t-att-data-row="row_index">
+                                    <th class="o_cux_si_orig_rownum text-muted fw-normal" t-out="row_index + 1"/>
+                                    <td t-foreach="this.columnIndexes" t-as="col" t-key="col">
+                                        <t t-foreach="this.thumbsAt(row_index, col)" t-as="thumb" t-key="thumb_index">
+                                            <img t-if="thumb" t-att-src="thumb" alt="" class="o_cux_si_thumb"/>
+                                        </t>
+                                        <t t-out="row[col]"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="this.originalHiddenCount" class="text-muted small m-2" t-out="this.originalHiddenLabel"/>
+                    </div>
+                </aside>
+                </div>
+            </t>
+
+            <!-- Step 3: the result -->
+            <t t-else="">
+                <t t-set="result" t-value="this.state.result"/>
+                <div t-if="result.undone and result.document" class="alert alert-info" role="alert">
+                    The import was undone: the draft was deleted.
+                </div>
+                <div t-elif="result.undone" class="alert alert-info" role="alert">
+                    The import was undone: the records it created were deleted. Updated records keep their new values.
+                </div>
+                <div t-else="" class="alert" role="alert"
+                     t-att-class="result.errors.length or (result.document and result.warnings.length) ? 'alert-warning' : 'alert-success'">
+                    <div t-out="this.resultLabel"/>
+                    <div t-if="result.partner_created" t-out="this.partnerCreatedLabel"/>
+                    <div t-if="result.errors.length" t-out="this.failedLabel"/>
+                </div>
+                <ul t-if="!result.undone and result.errors.length" class="small o_cux_si_errors">
+                    <li t-foreach="this.listedErrors" t-as="error" t-key="error_index" t-out="this.errorLabel(error)"/>
+                    <li t-if="this.moreErrorCount" class="text-muted" t-out="this.moreErrorsLabel"/>
+                </ul>
+                <!-- on a document, warnings are checks to do before confirming (totals, taxes) -->
+                <ul t-if="!result.undone and result.warnings.length"
+                    t-att-class="result.document ? 'fw-bold text-warning-emphasis' : 'small text-muted'">
+                    <li t-foreach="result.warnings.slice(0, 10)" t-as="warning" t-key="warning_index" t-out="warning"/>
+                </ul>
+            </t>
+
+            <t t-set-slot="footer">
+                <t t-if="this.state.step === 'done'">
+                    <button t-if="this.state.result.document and !this.state.result.undone" class="btn btn-primary"
+                            t-on-click="this.onOpenOrder">Open the draft</button>
+                    <button class="btn" t-att-class="this.state.result.document and !this.state.result.undone ? 'btn-secondary' : 'btn-primary'"
+                            t-on-click="this.props.close">Close</button>
+                    <button class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="this.onOpenJob">Open the import job</button>
+                    <button t-if="!this.state.result.undone and this.state.result.created" class="btn btn-secondary"
+                            t-att-disabled="this.state.busy" t-on-click="this.onUndo">Undo</button>
+                </t>
+                <t t-else="">
+                    <button t-if="this.state.step === 'map'" class="btn btn-primary" t-att-disabled="!this.canApply" t-on-click="this.onApply">
+                        <t t-if="this.state.busy === 'apply' and this.state.progress">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"/>
+                            <t t-out="this.state.progress.done"/> / <t t-out="this.state.progress.total"/>
+                        </t>
+                        <t t-else="" t-out="this.applyLabel"/>
+                    </button>
+                    <button class="btn btn-secondary" t-att-disabled="this.state.busy === 'apply'" t-on-click="this.props.close">Cancel</button>
+                    <span t-if="this.state.step === 'map'" class="ms-auto text-muted small">
+                        <t t-set="summary" t-value="this.summary"/>
+                        <span class="text-success" t-out="summary.ready"/>
+                        <span t-if="summary.problems" class="text-danger ms-2" t-out="summary.problems"/>
+                        <span t-if="summary.skipped" class="ms-2" t-out="summary.skipped"/>
+                    </span>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

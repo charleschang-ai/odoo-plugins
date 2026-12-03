@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o-mail-Chatter-topbarGrow')]" position="after">
+            <button t-if="this.canCreateCuxSpreadsheet" class="o-cux-Chatter-newSpreadsheet btn btn-link px-1"
+                    title="New online spreadsheet" aria-label="New online spreadsheet"
+                    t-on-click="() => this.onClickNewCuxSpreadsheet()">
+                <i class="oi oi-fw" data-icon="table_chart" role="img"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_excel_paste.PasteBatchDialog">
+        <Dialog size="'lg'" title="this.title" contentClass="'o_cux_paste_batch_dialog'">
+            <p class="mb-2" t-out="this.intro"/>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="text-muted small">Apply to all:</span>
+                <button t-foreach="this.bulkActions" t-as="action" t-key="action.value" type="button"
+                        class="btn btn-sm btn-outline-primary o_cux_paste_batch_all"
+                        t-att-data-action="action.value"
+                        t-att-disabled="this.state.busy"
+                        t-on-click="() => this.setAll(action.value)" t-out="action.label"/>
+            </div>
+            <div class="o_cux_paste_batch_grid border">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Pasted value</th>
+                            <th class="text-end">Rows</th>
+                            <th class="w-50">What to do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.props.entries" t-as="entry" t-key="entry.text"
+                            t-att-class="this.decision(entry).action ? '' : 'o_cux_paste_batch_undecided'">
+                            <td>
+                                <div class="fw-bold text-break" t-out="entry.text"/>
+                                <div t-if="entry.message" class="small text-muted text-truncate" t-att-title="entry.message" t-out="entry.message"/>
+                            </td>
+                            <td class="text-end" t-out="entry.count"/>
+                            <td>
+                                <select class="form-select form-select-sm o_cux_paste_batch_action"
+                                        t-att-disabled="this.state.busy"
+                                        t-on-change="(ev) => this.onActionChange(entry, ev)">
+                                    <option value="" t-att-selected="!this.selectValue(entry)">Undecided (the rows are not added)</option>
+                                    <t t-if="entry.candidates.length">
+                                        <optgroup label="Records that may match">
+                                            <option t-foreach="entry.candidates" t-as="candidate" t-key="candidate[0]"
+                                                    t-att-value="'candidate:' + candidate[0]"
+                                                    t-att-selected="this.selectValue(entry) === 'candidate:' + candidate[0]"
+                                                    t-out="candidate[1]"/>
+                                        </optgroup>
+                                    </t>
+                                    <option t-foreach="this.actions" t-as="action" t-key="action.value"
+                                            t-att-value="action.value"
+                                            t-att-selected="this.selectValue(entry) === action.value"
+                                            t-out="action.label"/>
+                                </select>
+                                <div t-if="this.pickedLabel(entry)" class="small text-success mt-1 text-truncate" t-out="'→ ' + this.pickedLabel(entry)"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="this.state.busy or !this.decidedCount" t-on-click="this.onApply">
+                    <span t-if="this.state.busy" class="spinner-border spinner-border-sm me-1" role="status"/>
+                    Apply
+                </button>
+                <button class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="this.props.close">Cancel</button>
+                <span class="ms-auto text-muted small" t-out="this.summary"/>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

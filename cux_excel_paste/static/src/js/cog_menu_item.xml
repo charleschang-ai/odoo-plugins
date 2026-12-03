@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cux_excel_paste.PasteFromExcelMenuItem">
+        <DropdownItem class="'o_cux_paste_menu'" onSelected.bind="this.onSelected">
+            <i class="oi oi-fw me-1" data-icon="upload"/>Paste from Excel
+        </DropdownItem>
+    </t>
+
+</templates>

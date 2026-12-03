@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cux_export_images
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 16:06+0000\n"
+"PO-Revision-Date: 2026-11-29 16:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_export_images
+#: model:ir.module.module,description:base.module_cux_export_images
+msgid ""
+"\n"
+"Export with Pictures\n"
+"====================\n"
+"\n"
+"The \"Export\" of the lists, in the Excel format, writes the pictures:\n"
+"\n"
+"* an image field (the image of a product or a contact, a custom image\n"
+"  field...) is a picture in its cell instead of a text in base64;\n"
+"* the images of the lines of a one2many field (the extra media of a product,\n"
+"  under \"Extra Product Media\" > \"Image\" in the list of fields...) are side by\n"
+"  side in the cell of their record, on its row, instead of a row per image;\n"
+"  the main image eCommerce keeps as first media is not repeated;\n"
+"* the pictures are the medium-sized copies Odoo keeps (512 pixels, setting\n"
+"  ``cux_export_images.picture_size``, 0 for the original size), at most 5000\n"
+"  per file (``cux_export_images.max_pictures``).\n"
+"\n"
+"The fields are chosen as before, in the export dialog, and saved as export\n"
+"templates. The CSV export is unchanged. Smart Import reads such a file back:\n"
+"export the records, change them in Excel or WPS, and import the file to update\n"
+"them.\n"
+msgstr ""
+"\n"
+"导出带图片\n"
+"==========\n"
+"\n"
+"列表的“导出”选择 Excel 格式时，图片会作为真正的图片写入文件：\n"
+"\n"
+"* 图片字段（产品或联系人的图像、自定义图片字段……）在单元格里显示为图片，而不是一串 base64 文字；\n"
+"* 一对多字段下的图片（产品的媒体：在字段列表里展开“更多的产品素材”，选“图像”……）并排放在所属记录那一行的同一个单元格里，不再一张图片占一行；电商作为第一张媒体保存的主图不会重复；\n"
+"* 图片使用 Odoo 保存的中等尺寸副本（512 像素，系统参数 ``cux_export_images.picture_size``，0 为原图），每个文件最多 5000 张（``cux_export_images.max_pictures``）。\n"
+"\n"
+"字段仍在导出窗口里选择，也可以保存为导出模板。CSV 导出不变。智能导入可以读回这样的文件：导出记录，在 Excel 或 WPS 里修改，再导入文件更新记录。\n"
+
+#. module: cux_export_images
+#. odoo-python
+#: code:addons/cux_export_images/controllers/export.py:0
+msgid "%s more pictures are not in the file."
+msgstr "还有 %s 张图片没有放进文件。"
+
+#. module: cux_export_images
+#. odoo-python
+#: code:addons/cux_export_images/controllers/export.py:0
+msgid "%s pictures in a format Excel can't show."
+msgstr "%s 张图片的格式 Excel 无法显示。"
+
+#. module: cux_export_images
+#: model:ir.module.module,shortdesc:base.module_cux_export_images
+msgid "Export with Pictures"
+msgstr "导出带图片"
+
+#. module: cux_export_images
+#: model:ir.module.module,summary:base.module_cux_export_images
+msgid ""
+"The Excel export of the lists writes the pictures of image fields, and the "
+"extra media of a record on its row."
+msgstr "Excel 导出时写入图片字段的图片，记录的额外媒体放在它那一行。"
+
+#. module: cux_export_images
+#. odoo-python
+#: code:addons/cux_export_images/controllers/export.py:0
+msgid ""
+"Too many pictures: the file holds the first ones only, export fewer records."
+msgstr "图片太多：文件里只有前面的图片，请分批导出。"

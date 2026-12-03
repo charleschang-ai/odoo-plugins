@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="cux_smart_import_job_view_form" model="ir.ui.view">
+        <field name="name">cux.smart.import.job.form.update</field>
+        <field name="model">cux.smart.import.job</field>
+        <field name="inherit_id" ref="cux_smart_import.cux_smart_import_job_view_form"/>
+        <field name="arch" type="xml">
+            <field name="key_field" position="attributes">
+                <attribute name="invisible">mode == 'create'</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

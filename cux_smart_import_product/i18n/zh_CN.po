@@ -1,0 +1,70 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * cux_smart_import_product
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 07:17+0000\n"
+"PO-Revision-Date: 2026-11-27 07:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_smart_import_product
+#: model:ir.module.module,description:base.module_cux_smart_import_product
+msgid ""
+"\n"
+"Smart Import: Products\n"
+"======================\n"
+"\n"
+"\"Smart Import\" in the gear menu of the product lists (product templates and\n"
+"product variants):\n"
+"\n"
+"* any column layout: names, internal references, barcodes, prices, costs,\n"
+"  categories, units, taxes, product types, descriptions, weights, tags;\n"
+"* the pictures of the rows become the product images: floating pictures, WPS\n"
+"  pictures embedded in cells and Excel 365 pictures placed in cells. With\n"
+"  eCommerce, \"Smart Import: eCommerce Product Media\" adds the other pictures\n"
+"  of the rows to the product media;\n"
+"* \"Update existing, create others\": products are matched on their internal\n"
+"  reference, barcode or name, so a price list or a picture catalog can update\n"
+"  the existing products.\n"
+msgstr ""
+"\n"
+"智能导入：产品\n"
+"==============\n"
+"\n"
+"在产品列表（产品模板和产品变体）的齿轮菜单中点“智能导入”：\n"
+"\n"
+"* 任意列布局：名称、内部参考、条码、售价、成本、类别、单位、税、产品类型、描述、重量、标签；\n"
+"* 每行的图片成为产品图片：支持浮动图片、WPS 嵌入单元格的图片和 Excel 365 放置在单元格中的图片。安装了电子商务时，“智能导入：电商产品媒体”会把每行的其余图片加入产品媒体；\n"
+"* “更新已有，新建其余”：按内部参考、条码或名称匹配产品，可用价目表或图片目录更新已有产品。\n"
+
+#. module: cux_smart_import_product
+#: model:ir.model.fields,field_description:cux_smart_import_product.field_cux_smart_import_engine__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_smart_import_product
+#: model:ir.model.fields,field_description:cux_smart_import_product.field_cux_smart_import_engine__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_smart_import_product
+#: model:ir.module.module,summary:base.module_cux_smart_import_product
+msgid "Import products from any Excel or CSV file, with their pictures."
+msgstr "从任意 Excel 或 CSV 文件导入产品，连同产品图片。"
+
+#. module: cux_smart_import_product
+#: model:ir.model,name:cux_smart_import_product.model_cux_smart_import_engine
+msgid "Smart Import Engine"
+msgstr "智能导入引擎"
+
+#. module: cux_smart_import_product
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import_product
+msgid "Smart Import: Products"
+msgstr "智能导入：产品"

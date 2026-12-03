@@ -1,0 +1,1361 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * cux_smart_import
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:23+0000\n"
+"PO-Revision-Date: 2026-11-27 08:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cux_smart_import
+#: model:ir.module.module,description:base.module_cux_smart_import
+msgid ""
+"\n"
+"Smart Import\n"
+"============\n"
+"\n"
+"Import a customer's or vendor's file as it is: no import template to\n"
+"prepare, no column to rename.\n"
+"\n"
+"* \"Smart Import\" in the gear menu of the list views of the models a plugin\n"
+"  supports: products (``cux_smart_import_product``), sales orders\n"
+"  (``cux_smart_import_sale``), purchase orders (``cux_smart_import_purchase``).\n"
+"* Excel (.xlsx, .xls), CSV, Word (.docx) and PDF files printed from a\n"
+"  program. Title rows above the table are skipped: the header row is\n"
+"  detected, and can be changed. Every sheet can be chosen.\n"
+"* The columns are matched with the fields by the engine of \"Paste from Excel\"\n"
+"  (``cux_excel_paste``), completed with the usual column titles of each kind\n"
+"  of document. A confirmed layout is remembered for the next file with the\n"
+"  same columns, and the records picked by hand are remembered too.\n"
+"* Pictures of the cells are imported with their row: floating pictures, WPS\n"
+"  pictures embedded in cells (``DISPIMG``), Excel 365 pictures placed in\n"
+"  cells and pictures in the tables of Word documents.\n"
+"* Orders: the customer or vendor, the references, dates and notes written\n"
+"  around the table are read; one draft order is created with its lines, the\n"
+"  total of the file is checked, the file is kept in the chatter.\n"
+"* Nothing is written before the preview is confirmed. Every import is kept as\n"
+"  an import job, with its file, its errors and an \"Undo\" button.\n"
+"\n"
+"The design of the module, the sample files of its tests and the next steps\n"
+"(AI assistance) are described in ``doc/design.md``.\n"
+msgstr ""
+"\n"
+"智能导入\n"
+"========\n"
+"\n"
+"客户或供应商的文件原样导入：不用准备导入模板，也不用改列名。\n"
+"\n"
+"* 在插件支持的模型的列表视图齿轮菜单中点“智能导入”：产品（``cux_smart_import_product``）、销售订单（``cux_smart_import_sale``）、采购订单（``cux_smart_import_purchase``）。\n"
+"* 支持 Excel（.xlsx、.xls）、CSV、Word（.docx）和由软件导出的 PDF 文件。表格上方的标题行会被跳过：自动识别表头行，也可以手动更改。可选择任意工作表。\n"
+"* 列与字段的匹配使用“从 Excel 粘贴”（``cux_excel_paste``）的引擎，并补充了各类单据的常用列名。确认过的列布局会被记住，下次相同列的文件直接套用；手工点选的记录也会被记住。\n"
+"* 单元格中的图片随所在行一起导入：浮动图片、WPS 嵌入单元格的图片（``DISPIMG``）、Excel 365 放置在单元格中的图片，以及 Word 表格中的图片。\n"
+"* 订单：读取表格上下写的客户或供应商、单号、日期和备注；一次创建一张草稿订单及其明细，核对文件合计，原文件保存在沟通记录中。\n"
+"* 预览确认之前不写入任何数据。每次导入都保存为一条导入任务，包括原文件、错误和“撤销”按钮。\n"
+"\n"
+"模块设计、测试样本文件和后续计划（AI 辅助）见 ``doc/design.md``。\n"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid ""
+"%(created)s created, %(updated)s updated, %(images)s pictures imported."
+msgstr "新建 %(created)s 条，更新 %(updated)s 条，导入图片 %(images)s 张。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%(order)s was created with %(lines)s lines."
+msgstr "已创建 %(order)s，共 %(lines)s 行。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "%(order)s: %(count)s lines"
+msgstr "%(order)s：%(count)s 行"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_job.py:0
+msgid "%(record)s is kept: %(error)s"
+msgstr "%(record)s 未删除：%(error)s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%(rows)s rows, %(pictures)s with pictures"
+msgstr "%(rows)s 行，其中 %(pictures)s 行有图片"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "%s can't be imported with Smart Import."
+msgstr "%s 不支持智能导入。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "%s is not a document."
+msgstr "%s 不是单据。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s more: see the import job."
+msgstr "还有 %s 条：请查看导入任务。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s names not found"
+msgstr "%s 个名称找不到"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s need attention and will not be imported"
+msgstr "%s 行需要处理，不会导入"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s new records will be created with these names:"
+msgstr "将用这些名称新建 %s 条记录："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s ready"
+msgstr "%s 行就绪"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s records created."
+msgstr "已创建 %s 条记录。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s rows"
+msgstr "%s 行"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s rows were not imported:"
+msgstr "%s 行未导入："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s skipped"
+msgstr "%s 行跳过"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "1 name not found"
+msgstr "1 个名称找不到"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "1 new record will be created with this name:"
+msgstr "将用这个名称新建 1 条记录："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "1 record created."
+msgstr "已创建 1 条记录。"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+msgid "<span class=\"o_stat_text\">Records</span>"
+msgstr "<span class=\"o_stat_text\">记录</span>"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "A title, a note or a repeated header: it is not imported."
+msgstr "标题、备注或重复的表头：不导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "All other fields"
+msgstr "全部其他字段"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Also found in the file"
+msgstr "文件中还识别到"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Change"
+msgstr "更改"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Choose a file"
+msgstr "选择文件"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid ""
+"Choose an Excel (.xlsx, .xls), CSV, Word or PDF file. The columns don't need"
+" any particular order or title: they are matched with the fields, and you "
+"can check them before anything is imported."
+msgstr ""
+"请选择 Excel（.xlsx、.xls）、CSV、Word 或 PDF 文件。列的顺序和标题没有要求：系统会自动匹配字段，导入前您可以逐列检查。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Choose another file"
+msgstr "换一个文件"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "Choose the %s first."
+msgstr "请先选择%s。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid ""
+"Choose the document as it was sent to you: Excel, CSV, Word, or a PDF "
+"printed from a program (not a scan). Its customer or vendor, references and "
+"lines are read, and you can check everything before the draft is created."
+msgstr ""
+"直接选择对方发来的单据：Excel、CSV、Word，或由软件导出的 "
+"PDF（不支持扫描件）。系统会读取客户或供应商、单号和明细行，创建草稿前您可以全部检查一遍。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Choose..."
+msgstr "选择..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid ""
+"Columns are shown as in the file. Click a column title to choose its field "
+"among all the fields (type to search), or \"Ignore this column\". Red cells "
+"could not be matched: pick the right record, create it, or uncheck the row."
+msgstr ""
+"列按文件中的顺序显示。点列标题可在全部字段中选择（可输入搜索），或选“忽略此列”。红色单元格未能匹配：请选择正确的记录、新建该记录，或取消勾选该行。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Create"
+msgstr "新建"
+
+#. module: cux_smart_import
+#: model:ir.model.fields.selection,name:cux_smart_import.selection__cux_smart_import_job__mode__create
+msgid "Create Only"
+msgstr "仅新建"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Create a new record for every row"
+msgstr "每行都新建一条记录"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Create and edit..."
+msgstr "新建并编辑..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Create the draft with %s lines"
+msgstr "创建草稿（%s 行）"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Create the draft with 1 line"
+msgstr "创建草稿（1 行）"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Create them all"
+msgstr "全部新建"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Create this record"
+msgstr "新建这条记录"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Create: %s"
+msgstr "新建：%s"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__created_count
+msgid "Created"
+msgstr "新建"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__created_ids
+msgid "Created Record IDs"
+msgstr "新建记录 ID"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_list
+msgid "Date"
+msgstr "日期"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+msgid ""
+"Delete the records created by this import? Updated records keep their new "
+"values."
+msgstr "删除本次导入新建的记录？被更新的记录保留新值。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_paste_engine__display_name
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_engine__display_name
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__display_name
+#: model:ir.model.fields,field_description:cux_smart_import.field_ir_http__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__error_count
+msgid "Errors"
+msgstr "错误"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Existing records"
+msgstr "已有记录"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__name
+msgid "File"
+msgstr "文件"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Find existing records by"
+msgstr "按此字段查找已有记录"
+
+#. module: cux_smart_import
+#: model:ir.model,name:cux_smart_import.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP 路由"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Header"
+msgstr "表头"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__header_row
+msgid "Header Row"
+msgstr "表头行"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_paste_engine__id
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_engine__id
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__id
+#: model:ir.model.fields,field_description:cux_smart_import.field_ir_http__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Ignore this column"
+msgstr "忽略此列"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Import %s rows"
+msgstr "导入 %s 行"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Import 1 row"
+msgstr "导入 1 行"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+msgid "Import Job"
+msgstr "导入任务"
+
+#. module: cux_smart_import
+#: model:ir.actions.act_window,name:cux_smart_import.cux_smart_import_job_action
+#: model:ir.ui.menu,name:cux_smart_import.cux_smart_import_job_menu
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_list
+msgid "Import Jobs"
+msgstr "导入任务"
+
+#. module: cux_smart_import
+#: model:ir.module.module,summary:base.module_cux_smart_import
+msgid ""
+"Import the Excel, CSV, Word and PDF files of customers and vendors as they "
+"are, with the pictures of their cells; plugins add what can be imported."
+msgstr "原样导入客户和供应商的 Excel、CSV、Word 和 PDF 文件，连同单元格中的图片；可导入的内容由插件扩展。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields.selection,name:cux_smart_import.selection__cux_smart_import_job__state__done
+msgid "Imported"
+msgstr "已导入"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__res_model_name
+msgid "Imported As"
+msgstr "导入为"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__user_id
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_search
+msgid "Imported By"
+msgstr "导入人"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__attachment_id
+msgid "Imported File"
+msgstr "导入文件"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "Imported from %s."
+msgstr "从 %s 导入。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_job.py:0
+msgid "Imported: %s"
+msgstr "已导入：%s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "In the file:"
+msgstr "文件中："
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Layout remembered from a previous import"
+msgstr "已套用上次导入记住的列布局"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Loading..."
+msgstr "加载中..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Main fields"
+msgstr "主要字段"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__key_field
+msgid "Matched On"
+msgstr "匹配字段"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Matching..."
+msgstr "匹配中..."
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__log
+msgid "Messages"
+msgstr "消息"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__mode
+msgid "Mode"
+msgstr "模式"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__res_model
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_search
+msgid "Model"
+msgstr "模型"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_search
+msgid "My Imports"
+msgstr "我的导入"
+
+#. module: cux_smart_import
+#: model_terms:ir.actions.act_window,help:cux_smart_import.cux_smart_import_job_action
+msgid "No file imported yet"
+msgstr "还没有导入过文件"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "No header row"
+msgstr "没有表头行"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+msgid "No message."
+msgstr "无消息。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields.selection,name:cux_smart_import.selection__cux_smart_import_job__state__draft
+msgid "Not Imported"
+msgstr "未导入"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Notes (kept in the chatter of the document)"
+msgstr "备注（保存在单据的沟通记录中）"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_job.py:0
+msgid "Only an imported file can be undone."
+msgstr "只有已导入的文件可以撤销。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Only the first %s rows of a sheet are read."
+msgstr "每个工作表只读取前 %s 行。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Open the draft"
+msgstr "打开草稿"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Open the import job"
+msgstr "打开导入任务"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Other fields"
+msgstr "其他字段"
+
+#. module: cux_smart_import
+#: model:ir.model,name:cux_smart_import.model_cux_paste_engine
+msgid "Paste from Excel Engine"
+msgstr "从 Excel 粘贴引擎"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__image_count
+msgid "Pictures"
+msgstr "图片"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid ""
+"Pictures are not read from .xls files: save the file as .xlsx to import "
+"them."
+msgstr "不读取 .xls 文件中的图片：请另存为 .xlsx 后再导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid ""
+"Pictures in the cells are imported with their row (Excel, WPS and Excel 365 "
+"pictures)."
+msgstr "单元格中的图片随所在行一起导入（支持 Excel、WPS 和 Excel 365 图片）。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Pictures of the rows"
+msgstr "各行的图片"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Quick search: %s"
+msgstr "快速搜索：%s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Reading the file..."
+msgstr "正在读取文件..."
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Records can't be matched on %s."
+msgstr "不能按 %s 匹配记录。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Row %(number)s: %(message)s"
+msgstr "第 %(number)s 行：%(message)s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Row %(number)s: %(preview)s"
+msgstr "第 %(number)s 行：%(preview)s"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Row %(row)s: %(message)s"
+msgstr "第 %(row)s 行：%(message)s"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Row %(row)s: a picture in an unsupported format is skipped (%(path)s)."
+msgstr "第 %(row)s 行：图片格式不支持，已跳过（%(path)s）。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Row %(row)s: the picture is not imported: %(error)s"
+msgstr "第 %(row)s 行：图片未导入：%(error)s"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,help:cux_smart_import.field_cux_smart_import_job__header_row
+msgid "Row of the column titles, from 1; 0 when the file has none."
+msgstr "列标题所在行，从 1 开始；文件没有表头时为 0。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Search a field..."
+msgstr "搜索字段..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Search more..."
+msgstr "搜索更多..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Select: %s"
+msgstr "选择：%s"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "Several records have %(field)s “%(value)s”: none is updated."
+msgstr "有多条记录的%(field)s为“%(value)s”：均未更新。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__sheet_name
+msgid "Sheet"
+msgstr "工作表"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/cog_menu_item.xml:0
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+#: model:ir.module.module,shortdesc:base.module_cux_smart_import
+#: model:ir.ui.menu,name:cux_smart_import.cux_smart_import_menu
+msgid "Smart Import"
+msgstr "智能导入"
+
+#. module: cux_smart_import
+#: model:ir.model,name:cux_smart_import.model_cux_smart_import_engine
+msgid "Smart Import Engine"
+msgstr "智能导入引擎"
+
+#. module: cux_smart_import
+#: model:ir.model,name:cux_smart_import.model_cux_smart_import_job
+msgid "Smart Import Job"
+msgstr "智能导入任务"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Smart Import: %s"
+msgstr "智能导入：%s"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__state
+msgid "State"
+msgstr "状态"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid ""
+"The column of this field must be mapped. Rows without a value create new "
+"records."
+msgstr "必须有一列对应此字段。该列为空的行会新建记录。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The file could not be uploaded."
+msgstr "文件上传失败。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The file holds no data."
+msgstr "文件中没有数据。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The file is damaged, or its format is not the one of its name."
+msgstr "文件已损坏，或文件格式与扩展名不符。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The file is empty."
+msgstr "文件是空的。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "The file is too large: the limit is %s MB."
+msgstr "文件太大：上限为 %s MB。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The file of this import was deleted."
+msgstr "本次导入的文件已被删除。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid ""
+"The first %(shown)s rows are shown; the %(hidden)s next rows are checked and"
+" imported the same way."
+msgstr "只显示前 %(shown)s 行；其后的 %(hidden)s 行同样会被检查和导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "The import was undone: the draft was deleted."
+msgstr "导入已撤销：草稿已删除。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid ""
+"The import was undone: the records it created were deleted. Updated records "
+"keep their new values."
+msgstr "导入已撤销：新建的记录已删除。被更新的记录保留新值。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_job.py:0
+msgid "The model %s is not installed anymore."
+msgstr "模型 %s 已不再安装。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid ""
+"The prices of the file include taxes (“%s”), but the taxes of the lines are "
+"added to the prices: check the prices or the taxes before confirming."
+msgstr "文件中的价格是含税价（“%s”），但明细行的税是在价格之外另加的：确认前请检查价格或税。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid ""
+"The total of the file is %(file)s, the order comes to %(untaxed)s before "
+"taxes and %(total)s with taxes: check the prices, quantities and taxes."
+msgstr "文件合计为 %(file)s，订单未税金额 %(untaxed)s，含税金额 %(total)s：请检查单价、数量和税。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid ""
+"This PDF holds no text, only images (a scan or a photo): it can't be read "
+"yet. Ask for the original file (Excel, Word, or a PDF printed from a "
+"program)."
+msgstr "这个 PDF 里只有图片没有文字（扫描件或照片），暂时无法读取。请向对方索要原始文件（Excel、Word，或由软件导出的 PDF）。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "This PDF is protected by a password: remove the protection first."
+msgstr "这个 PDF 设有密码保护：请先解除保护。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "This file can't be read: %s"
+msgstr "无法读取此文件：%s"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "This file was already imported: upload it again to import it again."
+msgstr "此文件已导入：如需再次导入，请重新上传。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "This import does not exist anymore."
+msgstr "此导入已不存在。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "This import was undone: upload the file again."
+msgstr "此导入已撤销：请重新上传文件。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "This row needs attention: it is not imported."
+msgstr "此行需要处理：不会导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Total of the file: %s"
+msgstr "文件合计：%s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_form
+msgid "Undo"
+msgstr "撤销"
+
+#. module: cux_smart_import
+#: model:ir.model.fields.selection,name:cux_smart_import.selection__cux_smart_import_job__state__undone
+msgid "Undone"
+msgstr "已撤销"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_job.py:0
+msgid "Undone by %s."
+msgstr "由 %s 撤销。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid ""
+"Unsupported file: choose an Excel (.xlsx, .xls), CSV, Word (.docx) or PDF "
+"file."
+msgstr "不支持的文件：请选择 Excel（.xlsx、.xls）、CSV、Word（.docx）或 PDF 文件。"
+
+#. module: cux_smart_import
+#: model:ir.model.fields.selection,name:cux_smart_import.selection__cux_smart_import_job__mode__upsert
+msgid "Update Existing, Create Others"
+msgstr "更新已有，新建其余"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Update the existing records, create the others"
+msgstr "更新已有记录，其余新建"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__updated_count
+msgid "Updated"
+msgstr "更新"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__updated_ids
+msgid "Updated Record IDs"
+msgstr "更新记录 ID"
+
+#. module: cux_smart_import
+#: model_terms:ir.actions.act_window,help:cux_smart_import.cux_smart_import_job_action
+msgid ""
+"Use \"Smart Import\" in the gear menu of a product list to import an Excel "
+"or CSV file. Every import is listed here, with its errors and an \"Undo\" "
+"button."
+msgstr "在产品列表的齿轮菜单中点“智能导入”即可导入 Excel 或 CSV 文件。每次导入都会列在这里，包括错误和“撤销”按钮。"
+
+#. module: cux_smart_import
+#: model_terms:ir.ui.view,arch_db:cux_smart_import.cux_smart_import_job_view_search
+msgid "With Errors"
+msgstr "有错误"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "custom"
+msgstr "定制"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "guessed from the content"
+msgstr "按内容推测"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "now in column %s"
+msgstr "当前在第 %s 列"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Choose"
+msgstr "选择"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Clear"
+msgstr "清除"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "Currency (pricelist)"
+msgstr "币种（价格表）"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Download"
+msgstr "下载"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Hide the original"
+msgstr "收起原单"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Not found:"
+msgstr "未找到："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Original document"
+msgstr "原始单据"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid ""
+"The first %(shown)s rows are shown: download the file to see the %(hidden)s "
+"others."
+msgstr "只显示前 %(shown)s 行：下载文件查看其余 %(hidden)s 行。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "View the original"
+msgstr "查看原单"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Do not import the pictures"
+msgstr "不导入图片"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Image fields"
+msgstr "图片字段"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Other"
+msgstr "其他"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Pictures not imported"
+msgstr "图片不导入"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Pictures of the column"
+msgstr "这一列的图片"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s was created."
+msgstr "已新建：%s。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Create “%s”"
+msgstr "新建“%s”"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "There is no name to create."
+msgstr "没有可用于新建的名称。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid "%(partner)s was created without its tax ID: %(error)s"
+msgstr "已新建 %(partner)s，但税号未保存：%(error)s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s (new)"
+msgstr "%s（新建）"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Add a note..."
+msgstr "补充备注..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Chosen last time"
+msgstr "上次选择的"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "City"
+msgstr "城市"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Country"
+msgstr "国家"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,field_description:cux_smart_import.field_cux_smart_import_job__created_partner_id
+msgid "Created Partner"
+msgstr "新建的业务伙伴"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Created with the document"
+msgstr "随单据一起新建"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Document"
+msgstr "单据信息"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Email"
+msgstr "邮箱"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Existing customer"
+msgstr "已有客户"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Existing vendor"
+msgstr "已有供应商"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Found in the letterhead"
+msgstr "从抬头识别"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "From the amounts: %s"
+msgstr "根据金额推断：%s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Kept in the chatter of the document, with the file"
+msgstr "保存到单据的沟通记录，和原文件一起"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Maybe:"
+msgstr "可能是："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "More fields..."
+msgstr "填写更多..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "New customer"
+msgstr "新建客户"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "New vendor"
+msgstr "新建供应商"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "No existing record has %(field)s “%(value)s”: the row is not imported."
+msgstr "没有%(field)s为“%(value)s”的已有记录：该行不导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "No match"
+msgstr "未匹配"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Not found"
+msgstr "未找到"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Or:"
+msgstr "或者："
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Other information"
+msgstr "其他信息"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Phone"
+msgstr "电话"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Same name"
+msgstr "名称一致"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Search a customer..."
+msgstr "搜索客户..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Search a vendor..."
+msgstr "搜索供应商..."
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Similar name: check it"
+msgstr "名称相近，请确认"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Street"
+msgstr "地址"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Street 2"
+msgstr "地址 2"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Tax ID"
+msgstr "税号"
+
+#. module: cux_smart_import
+#: model:ir.model.fields,help:cux_smart_import.field_cux_smart_import_job__created_partner_id
+msgid ""
+"The customer or vendor created with the document: deleted too when the "
+"import is undone."
+msgstr "随单据一起新建的客户或供应商：撤销导入时一并删除。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_engine.py:0
+msgid "The row has no %s: it is not imported."
+msgstr "该行没有%s：不导入。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Zip"
+msgstr "邮编"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "no partner"
+msgstr "未选择"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "From “%s”"
+msgstr "推断自“%s”"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "%s rows left out (totals, notes, page numbers): show them"
+msgstr "%s 行未导入（合计、备注、页码等）：显示"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Hide the rows left out"
+msgstr "隐藏未导入的行"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid "Lines: %s"
+msgstr "明细金额：%s"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Same as the file"
+msgstr "与文件合计一致"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.js:0
+msgid ""
+"The total of the file is %s: it may include taxes, it is checked again once "
+"the draft is created."
+msgstr "文件合计为 %s：可能含税，创建草稿后会再核对一次。"
+
+#. module: cux_smart_import
+#. odoo-javascript
+#: code:addons/cux_smart_import/static/src/smart_import_dialog.xml:0
+msgid "Undo the choice"
+msgstr "撤销选择"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_tags.py:0
+msgid "A %s cannot be created from its name alone: create it from its form."
+msgstr "%s 不能只凭名称新建：请在表单中新建。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_tags.py:0
+msgid "Records can only be created for a column of tags."
+msgstr "只能为标签类的列新建记录。"
+
+#. module: cux_smart_import
+#. odoo-python
+#: code:addons/cux_smart_import/models/smart_import_document.py:0
+msgid ""
+"The total of the file is %(file)s, the lines come to %(amount)s: check the "
+"prices and quantities."
+msgstr "文件合计为 %(file)s，明细金额为 %(amount)s：请检查单价和数量。"

@@ -1,0 +1,141 @@
+.o_cux_paste_notification .o_notification_content {
+    white-space: pre-line;
+    -webkit-line-clamp: 8;
+}
+
+.o_cux_paste_dialog {
+    .o_cux_paste_grid {
+        // the dialog takes the width of the window: the grid takes what is
+        // left of its height once the toolbar, the message and the buttons
+        // are shown
+        max-height: calc(100vh - 21rem);
+        min-height: 12rem;
+        overflow: auto;
+
+        table {
+            table-layout: fixed;
+            min-width: 100%;
+            width: max-content;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: var(--body-bg, $o-view-background-color);
+        }
+
+        tfoot td {
+            position: sticky;
+            bottom: 0;
+            z-index: 1;
+            background-color: var(--body-bg, $o-view-background-color);
+            border-top-width: 2px;
+            vertical-align: top;
+        }
+    }
+
+    .o_cux_paste_rowhead {
+        width: 5.5rem;
+    }
+
+    .o_cux_paste_colhead {
+        width: 15rem;
+        min-width: 11rem;
+        font-weight: normal;
+        vertical-align: top;
+    }
+
+    .o_cux_paste_colhead_ignored .o_select_menu_toggler {
+        font-style: italic;
+    }
+
+    td {
+        max-width: 22rem;
+        vertical-align: top;
+    }
+
+    .o_cux_paste_cell_ignored {
+        color: $text-muted;
+        background-color: rgba($gray-500, 0.08);
+    }
+
+    .o_cux_paste_cell_warning {
+        background-color: rgba($warning, 0.16);
+    }
+
+    .o_cux_paste_cell_error {
+        background-color: rgba($danger, 0.14);
+
+        .o_cux_paste_message {
+            color: $danger;
+        }
+    }
+
+    .o_cux_paste_cell_picked {
+        background-color: rgba($success, 0.12);
+    }
+
+    // created when the rows are added
+    .o_cux_paste_cell_create {
+        background-color: rgba($info, 0.12);
+
+        .o_cux_paste_display {
+            color: $info;
+        }
+    }
+
+    .o_cux_paste_cell_blanked {
+        background-color: rgba($gray-500, 0.12);
+
+        .o_cux_paste_raw {
+            text-decoration: line-through;
+            color: $text-muted;
+        }
+    }
+
+    .o_cux_paste_row_done td:not(.o_cux_paste_rowhead) {
+        opacity: 0.5;
+        background-color: rgba($success, 0.06);
+    }
+
+    .o_cux_paste_row_failed td {
+        background-color: rgba($danger, 0.06);
+    }
+
+    .o_cux_paste_failure td {
+        background-color: rgba($danger, 0.1);
+        border-top: 0;
+    }
+
+    .o_cux_paste_display {
+        color: $text-muted;
+    }
+
+    .o_cux_paste_row_skipped td:not(.o_cux_paste_rowhead) {
+        opacity: 0.45;
+        text-decoration: line-through;
+    }
+
+    .o_cux_paste_row_total td:not(.o_cux_paste_rowhead) {
+        opacity: 0.45;
+    }
+}
+
+.o_cux_paste_batch_dialog {
+    .o_cux_paste_batch_grid {
+        max-height: 55vh;
+        overflow: auto;
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: var(--body-bg, $o-view-background-color);
+        }
+    }
+
+    .o_cux_paste_batch_undecided td {
+        background-color: rgba($warning, 0.08);
+    }
+}
